@@ -48,49 +48,49 @@ Phase 0A is complete only after the user reviews and approves the documentation.
 
 ### 1. Project Initialization
 
-- [ ] Next.js application initialized.
-- [ ] App Router configured.
-- [ ] TypeScript enabled.
-- [ ] Strict TypeScript configuration enabled.
-- [ ] Tailwind CSS 4 configured.
-- [ ] ESLint configured.
-- [ ] pnpm configured.
-- [ ] `.gitignore` configured.
-- [ ] `.env.example` created.
+- [x] Next.js application initialized.
+- [x] App Router configured.
+- [x] TypeScript enabled.
+- [x] Strict TypeScript configuration enabled.
+- [x] Tailwind CSS 4 configured.
+- [x] ESLint configured.
+- [x] pnpm configured.
+- [x] `.gitignore` configured.
+- [x] `.env.example` created.
 
 ### 2. Dependencies
 
-- [ ] Core dependencies installed.
-- [ ] Animation dependencies installed only when needed.
-- [ ] Form dependencies installed only when needed.
-- [ ] No unnecessary libraries introduced.
+- [x] Core dependencies installed.
+- [x] Animation dependencies installed only when needed.
+- [x] Form dependencies installed only when needed.
+- [x] No unnecessary libraries introduced.
 
 ### 3. Initial Architecture
 
-- [ ] Initial folder structure established.
-- [ ] Root layout created.
-- [ ] Global stylesheet configured.
-- [ ] Initial page renders successfully.
-- [ ] Basic metadata configured.
-- [ ] README created.
+- [x] Initial folder structure established.
+- [x] Root layout created.
+- [x] Global stylesheet configured.
+- [x] Initial page renders successfully.
+- [x] Basic metadata configured.
+- [x] README created.
 
 ### 4. Development Workflow
 
-- [ ] `pnpm dev` works.
-- [ ] `pnpm lint` works.
-- [ ] `pnpm typecheck` works.
-- [ ] `pnpm build` works.
-- [ ] Manual browser smoke check completed.
+- [x] `pnpm dev` works.
+- [x] `pnpm lint` works.
+- [x] `pnpm typecheck` works.
+- [x] `pnpm build` works.
+- [x] Manual browser smoke check completed.
 
 ### 5. Scope Control
 
-- [ ] No premature homepage implementation.
-- [ ] No unapproved branding decisions.
-- [ ] No unapproved page design.
-- [ ] No future-phase functionality implemented.
-- [ ] No database added without an approved requirement.
-- [ ] No unnecessary backend application created.
-- [ ] No test infrastructure or test tasks introduced.
+- [x] No premature homepage implementation.
+- [x] No unapproved branding decisions.
+- [x] No unapproved page design.
+- [x] No future-phase functionality implemented.
+- [x] No database added without an approved requirement.
+- [x] No unnecessary backend application created.
+- [x] No test infrastructure or test tasks introduced.
 
 ### 6. Phase 0B Completion Report
 
@@ -106,3 +106,23 @@ Claude Code must provide:
 - Confirmation whether Phase 0B acceptance criteria are satisfied.
 
 Phase 0B is complete only after the user reviews and approves the deliverables.
+
+### 7. Phase 0B Implementation Status
+
+**Status:** Implemented. Waiting for user review and approval.
+
+Validation results:
+
+- `pnpm typecheck`: passed.
+- `pnpm lint`: passed.
+- `pnpm build`: passed.
+- Manual browser smoke check: placeholder page rendered at `http://localhost:3000` with no console errors.
+
+Differences from `02-TECHNICAL_SPEC.md`:
+
+- Only the directories under `src/components`, `src/content`, `src/hooks`, `src/lib`, `src/types`, `src/styles`, `public`, and `docs/decisions` were created, each with `.gitkeep`. Route folders (`services`, `service-areas`, `about`, and so on), `sitemap.ts`, `robots.ts`, `not-found.tsx`, and `src/content/site.ts` are not created. They belong to later phases.
+- `.env.example` contains only `NEXT_PUBLIC_SITE_URL`, which the root layout uses for `metadataBase`. The spec allows only variables that are used.
+- A root `CLAUDE.md` was added as a short pointer to `docs/04-CLAUDE.md`, to avoid duplicating the instructions.
+- `lucide-react` is not installed. It is not used by the foundation yet.
+- ESLint 9 and TypeScript 5 were chosen on purpose. ESLint 10 and TypeScript 7 are the newest releases, but `eslint-config-next` and `typescript-eslint` do not list them as supported peers.
+- `docs/08-SEO_CONTENT_STRATEGY.md` and `docs/09-IMPLEMENTATION_LOG.md` from the proposed structure are not created. They belong to later phases.

@@ -59,6 +59,10 @@ Documentation only. Do not initialize the application or create source-code stru
 - README.
 - `.env.example`.
 
+### Status
+
+Implemented. Waiting for user review and approval. See `docs/05-PHASE_0_ACCEPTANCE.md` for details.
+
 ## Phase 1 — Product Discovery & Design Direction
 
 ### Objectives
