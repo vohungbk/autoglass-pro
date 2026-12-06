@@ -2,7 +2,7 @@
 
 **Project:** AutoGlass Pro  
 **Document Version:** 0.4 (draft)  
-**Status:** Updated (Phase 1B.4.1 documentation sync) — still Draft, awaiting user review. Not approved as a whole.  
+**Status:** Approved by the user as a whole (v0.4). Open questions that are marked Open or Not approved in Section 18 stay open and are decided in the phase named there.  
 **Phase:** 1B.3 — Functional Requirements Specification
 
 ---
