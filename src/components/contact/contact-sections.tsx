@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
+import { QuoteForm } from "@/components/forms/quote-form";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { Card } from "@/components/ui/card";
 import { MailIcon, PhoneIcon } from "@/components/ui/icons";
 import { contactPage } from "@/content/contact";
+import { locationOptions, quoteFormOptions, serviceOptions } from "@/content/quote-form-options";
 import { contact, demoNotice } from "@/content/site";
 
 /** Dark Contact hero with the page H1 and the demonstration statement (Figma "Contact hero"). Not animated. */
@@ -28,9 +30,8 @@ export function ContactHero() {
 }
 
 /**
- * Demo contact details and the quote form section (FR-CONTACT-001, FR-CONTACT-002, FR-CONTACT-005).
- * Before Phase 10 the quote form section holds only the unavailable message and no form control
- * (FR-CONTACT-012, FR-GLOBAL-050).
+ * Demo contact details and the quote form section (FR-CONTACT-001, FR-CONTACT-002, FR-CONTACT-005,
+ * FR-FORM-001). The demo quote form replaces the Phase 9 unavailable message.
  */
 export function ContactDetailsSection() {
   const { details, quote, related } = contactPage;
@@ -77,10 +78,13 @@ export function ContactDetailsSection() {
               <h2 id={`${quote.id}-heading`} className="text-h2">
                 {quote.heading.title}
               </h2>
+              <p className="text-body-large text-text-secondary">{quote.heading.description}</p>
             </div>
-            <p className="text-body rounded-medium border border-feedback-information bg-feedback-information-background p-4 text-feedback-information">
-              {quote.unavailableMessage}
-            </p>
+            <QuoteForm
+              serviceOptions={serviceOptions}
+              locationOptions={locationOptions}
+              options={quoteFormOptions}
+            />
           </section>
           <nav aria-labelledby="contact-related-heading" className="flex flex-col gap-2">
             <h2 id="contact-related-heading" className="text-h5">

@@ -2,9 +2,9 @@
  * Privacy Policy and Terms & Conditions copy (Roadmap Phase 9, FR-LEGAL-001 to FR-LEGAL-012).
  * Original demonstration text. Review status: draft. It has not been reviewed by a lawyer.
  *
- * The quote form is built in Phase 10. Statements about it describe the planned behavior in
- * FR-FORM-070 to FR-FORM-072 and must be checked against the form when it is built. The hosting
- * statement must be checked against the deployed setup (OQ-11, FR-LEGAL-007).
+ * Statements about the quote form describe the form built in Phase 10 (FR-FORM-070 to FR-FORM-072).
+ * Keep them in step with the form. The hosting statement must be checked against the deployed setup
+ * (OQ-11, FR-LEGAL-007).
  */
 
 import { contact } from "@/content/site";
@@ -40,7 +40,7 @@ const placeholderEmail = `The email address ${contact.email} is a placeholder. I
 export const privacyPolicy: LegalPageContent = {
   metaTitle: "Privacy Policy | AutoGlass Pro",
   metaDescription:
-    "How the AutoGlass Pro portfolio demonstration handles information, including the planned demo quote form.",
+    "How the AutoGlass Pro portfolio demonstration handles information, including the demo quote form.",
   title: "Privacy Policy",
   lastUpdated: "December 7, 2026",
   sections: [
@@ -55,16 +55,16 @@ export const privacyPolicy: LegalPageContent = {
       id: "form-information",
       title: "Information the demo form asks for",
       paragraphs: [
-        "The quote form is not available yet. When it is added, it is planned to ask for the following:",
+        "The demo quote form on the Contact page asks for the following:",
       ],
       list: [
         "Full name.",
         "Email address or phone number. At least one is needed.",
         "Service type.",
-        "Service location, and a city or ZIP code if the location is not listed.",
+        "Service location, and a city or ZIP code if you choose Other / Not Listed.",
         "Vehicle make and model, and the vehicle year (optional).",
         "A description of the issue (optional).",
-        "Preferred contact method (optional).",
+        "Preferred contact method (optional). It is shown only when you give both an email address and a phone number.",
         "A confirmation that you have read this Privacy Policy.",
       ],
     },
@@ -72,7 +72,7 @@ export const privacyPolicy: LegalPageContent = {
       id: "form-handling",
       title: "How the demo form handles information",
       paragraphs: [
-        "The form is planned to check the information only to show a demonstration response. It is planned not to:",
+        "The form checks the information in your browser and on the website's server only to show a demonstration response. The form does not:",
       ],
       list: [
         "Store the information in a database, file, or other storage.",
@@ -81,7 +81,7 @@ export const privacyPolicy: LegalPageContent = {
         "Send the information to a business.",
       ],
       afterList: [
-        "These statements will be checked against the form when it is built. Do not enter real personal information.",
+        "After a successful demo request the form clears the information you entered. Do not enter real personal information.",
       ],
     },
     {

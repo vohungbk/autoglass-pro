@@ -15,6 +15,10 @@ export type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "className"
   hint?: ReactNode;
   /** Error text. A non-empty value marks the field invalid. */
   error?: ReactNode;
+  /** Marks the field invalid for an error shown elsewhere, for example one shared by two fields. */
+  invalid?: boolean;
+  /** Id of extra text that describes the field, added to aria-describedby. */
+  describedById?: string;
   id?: string;
   className?: string;
   /** Class names for the control itself. */
@@ -28,6 +32,8 @@ export function Input({
   requirement,
   hint,
   error,
+  invalid = false,
+  describedById,
   id,
   className,
   controlClassName,
@@ -39,6 +45,10 @@ export function Input({
   const fieldId = id ?? generated;
   const hintId = `${fieldId}-hint`;
   const errorId = `${fieldId}-error`;
+  const isInvalid = Boolean(error) || invalid;
+  const ariaDescribedBy =
+    [describedBy(hint, error, hintId, errorId), describedById].filter(Boolean).join(" ") ||
+    undefined;
   return (
     <div className={cn("flex flex-col gap-2", className)}>
       <FieldLabel htmlFor={fieldId} requirement={requirement}>
@@ -48,9 +58,9 @@ export function Input({
         ref={ref}
         id={fieldId}
         type={type}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy(hint, error, hintId, errorId)}
-        className={controlClasses(Boolean(error), cn("touch-target", controlClassName))}
+        aria-invalid={isInvalid || undefined}
+        aria-describedby={ariaDescribedBy}
+        className={controlClasses(isInvalid, cn("touch-target", controlClassName))}
         {...rest}
       />
       <FieldMessages hintId={hintId} hint={hint} errorId={errorId} error={error} />

@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 
 /**
  * Contact Us (Roadmap Phase 9, FR-CONTACT-001 to FR-CONTACT-012).
- * Complete page without the quote form: the form is built in Phase 10. The Figma "Demo transparency"
- * band describes form submissions, so it is added with the form in Phase 10.
+ * From Phase 10 the quote form section holds the demo quote form (FR-FORM). Its demonstration notice
+ * is shown before the first field (FR-FORM-002).
  */
 export default function ContactPage() {
   return (

@@ -1,14 +1,14 @@
 /**
  * Contact page copy (Roadmap Phase 9, FR-CONTACT-001 to FR-CONTACT-012).
- * Layout follows the Figma Contact Page (Phase 2.7). Before Phase 10 the quote form section
- * holds only the "form not available yet" message, with no form control (FR-CONTACT-012).
+ * Layout follows the Figma Contact Page (Phase 2.7). From Phase 10 the quote form section holds
+ * the demo quote form (FR-FORM-001); its copy is in `quote-form.ts`.
  * Review status: draft, not approved copy.
  */
 
 export const contactPage = {
   metaTitle: "Contact Us | AutoGlass Pro",
   metaDescription:
-    "Demo contact details for AutoGlass Pro, a portfolio demonstration. The phone number and email are placeholders, and the quote form is not available yet.",
+    "Demo contact details and a demonstration quote form for AutoGlass Pro, a portfolio project. The phone number and email are placeholders, and the form sends nothing to a business.",
   hero: {
     eyebrow: "AutoGlass Pro / Contact",
     title: "Contact Us",
@@ -29,15 +29,14 @@ export const contactPage = {
       note: "Project scope only. It is not a storefront, a physical office, or a confirmation of service availability.",
     },
   },
-  /** Quote form section (FR-FORM-001 anchor). Holds the unavailable message until Phase 10. */
+  /** Quote form section (FR-FORM-001 anchor). */
   quote: {
     id: "quote-form",
     heading: {
       eyebrow: "Quote request",
       title: "Request a quote",
+      description: "Try the demo quote form. It shows how a request would work, and it sends nothing to a business.",
     },
-    /** Same wording as the Phase 4 shell (FR-CONTACT-012). */
-    unavailableMessage: "The quote form is not available yet.",
   },
   /** Links to related pages (FR-CONTACT-011). */
   related: {
