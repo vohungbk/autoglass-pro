@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { Reveal } from "@/components/animations/reveal";
 import { ButtonLink } from "@/components/ui/button";
-import { PhoneIcon } from "@/components/ui/icons";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { FeatureList } from "@/components/sections/feature-section";
 import { ImagePending } from "@/components/sections/image-pending";
 import { ImageTextSection } from "@/components/sections/image-text-section";
+import { PageHero } from "@/components/sections/page-hero";
 import { RelatedContentSection } from "@/components/sections/related-content-section";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { ServiceCard } from "@/components/sections/service-card";
@@ -20,47 +20,21 @@ import {
   whyContent,
 } from "@/content/home";
 import { locationHref, locations } from "@/content/locations";
-import { quoteCta } from "@/content/navigation";
-import { contact, site } from "@/content/site";
 
 /** Hero. Above the fold, so it is not animated. */
 export function HeroSection() {
   return (
-    <section data-surface="dark" className="bg-background-dark text-text-inverse">
-      <Container className="grid items-center gap-10 py-16 tablet:py-24 tablet:grid-cols-2 desktop:gap-16">
-        <div className="flex flex-col gap-6">
-          <p className="text-nav text-text-link-inverse">{heroContent.eyebrow}</p>
-          <h1 className="text-display">
-            {heroContent.headline.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
-            ))}
-          </h1>
-          <p className="text-body-large max-w-[455px] text-text-inverse">
-            {heroContent.description}
-          </p>
-          <p className="text-body-large font-semibold text-text-inverse">{site.tagline}</p>
-          <div className="flex flex-col gap-3 tablet:flex-row tablet:flex-wrap">
-            <ButtonLink href={quoteCta.href} size="md">
-              {quoteCta.label}
-            </ButtonLink>
-            <ButtonLink href="/services" variant="secondary" size="md">
-              Explore Services
-            </ButtonLink>
-          </div>
-          <a
-            href={contact.phoneHref}
-            aria-label={`Call ${contact.phoneDisplay}`}
-            className="text-nav transition-feedback inline-flex min-h-[44px] w-fit items-center gap-2 rounded-small text-text-link-inverse hover:text-brand-primary"
-          >
-            <PhoneIcon />
-            {contact.phoneDisplay}
-          </a>
-        </div>
-        <ImagePending className="hidden h-full min-h-[320px] tablet:block" />
-      </Container>
-    </section>
+    <PageHero
+      eyebrow={heroContent.eyebrow}
+      title={heroContent.headline.map((line) => (
+        <span key={line} className="block">
+          {line}
+        </span>
+      ))}
+      description={heroContent.description}
+      secondaryAction={{ label: "Explore Services", href: "/services" }}
+      media={<ImagePending className="hidden h-full min-h-[320px] tablet:block" />}
+    />
   );
 }
 

@@ -19,3 +19,10 @@ export const contact = {
  */
 export const demoNotice =
   "AutoGlass Pro is a portfolio demonstration, not a real business. The phone number and email are placeholders.";
+
+/**
+ * Availability qualification, one shared block (docs/09 Section 10, FR-SERVICE-016, IA Section 11.3).
+ * Draft wording written in Phase 7; the block needs one approved wording. Change it here only.
+ */
+export const availabilityNote =
+  "Availability depends on the vehicle, the request, and the location. It is not guaranteed, and this portfolio demonstration does not confirm it.";
