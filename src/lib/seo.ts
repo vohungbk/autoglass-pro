@@ -21,15 +21,25 @@ export const robotsDirective: NonNullable<Metadata["robots"]> = { index: indexab
 const devFallbackOrigin = "http://localhost:3000";
 const loopbackHosts = new Set(["localhost", "127.0.0.1", "[::1]", "0.0.0.0"]);
 
+/** Trims the value and removes quotes around it, which are easy to paste into a hosting dashboard. */
+function cleanEnv(value: string | undefined): string {
+  return (value ?? "").trim().replace(/^(["'])(.*)\1$/, "$2").trim();
+}
+
 /**
  * Public site origin from `NEXT_PUBLIC_SITE_URL`, normalized to `protocol://host[:port]`: lowercase,
  * no path, query, fragment or trailing slash. It is never taken from a request host.
+ * When it is empty on Vercel, the project's production domain that Vercel provides at build time
+ * (`VERCEL_PROJECT_PRODUCTION_URL`) is used instead.
  * In development a missing value falls back to localhost. A production deployment on Vercel stops
- * the build when the value is missing or points to a loopback host, so canonical URLs never use
- * localhost there. Other production builds (for example a local `next build`) warn instead.
+ * the build when no valid origin is found or it points to a loopback host, so canonical URLs never
+ * use localhost there. Other production builds (for example a local `next build`) warn instead.
  */
 function resolveSiteOrigin(): string {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  const vercelProductionHost = cleanEnv(process.env.VERCEL_PROJECT_PRODUCTION_URL);
+  const raw =
+    cleanEnv(process.env.NEXT_PUBLIC_SITE_URL) ||
+    (vercelProductionHost ? `https://${vercelProductionHost}` : "");
   const isProduction = process.env.NODE_ENV === "production";
   const isProductionDeployment = process.env.VERCEL_ENV === "production";
 
