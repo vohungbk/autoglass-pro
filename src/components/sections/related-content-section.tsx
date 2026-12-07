@@ -8,6 +8,8 @@ import { SectionHeading, type SectionHeadingContent } from "./section-heading";
 export type RelatedContentItem = {
   title: string;
   href: string;
+  /** Optional short line under the title, for example the region of a location. */
+  meta?: string;
   /** Short text under the title that says what the link opens. */
   linkLabel: string;
 };
@@ -44,7 +46,14 @@ export function RelatedContentSection({
                   href={item.href}
                   className="transition-feedback flex min-h-[104px] flex-col justify-between gap-2 rounded-medium border border-border-default bg-background-card p-4 hover:border-border-strong"
                 >
-                  <span className="text-h5 text-text-primary">{item.title}</span>
+                  {item.meta ? (
+                    <span className="flex flex-col gap-1">
+                      <span className="text-h5 text-text-primary">{item.title}</span>
+                      <span className="text-body-small text-text-secondary">{item.meta}</span>
+                    </span>
+                  ) : (
+                    <span className="text-h5 text-text-primary">{item.title}</span>
+                  )}
                   <span className="text-nav text-text-link">{item.linkLabel}</span>
                 </Link>
               </li>
