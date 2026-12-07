@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 8 96 96" fill="none">
+  <style>
+    .contour { fill: #101c2c; }
+    @media (prefers-color-scheme: dark) { .contour { fill: #ffffff; } }
+  </style>
+  <path d="M33 74C33 61.3 43.3 51 56 51C68.7 51 79 61.3 79 74H33Z" fill="#19b9e6"/>
+  <path class="contour" fill-rule="evenodd" clip-rule="evenodd" d="M32 29H80C84 29 86.6667 31 88 35L101.4 74C103.267 80 101.133 83 95 83H17C10.8667 83 8.73334 80 10.6 74L24 35C25.3333 31 28 29 32 29ZM34 39H78C79.3333 39 80.3333 40 81 42L91 70C91.6667 72 90.6667 73 88 73H24C21.3333 73 20.3333 72 21 70L31 42C31.6667 40 32.6667 39 34 39Z"/>
+</svg>
