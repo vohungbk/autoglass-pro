@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Manrope } from "next/font/google";
+import { SiteLayout } from "@/components/layout/site-layout";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -29,8 +30,10 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${manrope.variable} ${inter.variable}`}>
-      <body>{children}</body>
+    <html lang="en" className={`${manrope.variable} ${inter.variable} scroll-pt-20`}>
+      <body className="flex min-h-dvh flex-col">
+        <SiteLayout>{children}</SiteLayout>
+      </body>
     </html>
   );
 }
