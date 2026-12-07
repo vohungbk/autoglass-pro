@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/seo/json-ld";
 import { ServiceDetail } from "@/components/services/service-detail";
-import { getService, services } from "@/content/services";
+import { getService, serviceHref, services, type Service } from "@/content/services";
+import { pageMetadata, pageStructuredData } from "@/lib/seo";
 
 type ServicePageProps = { params: Promise<{ slug: string }> };
 
@@ -12,14 +14,20 @@ export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
 }
 
+/** Metadata and page structured data share one source. */
+function serviceSeo(service: Service) {
+  return {
+    path: serviceHref(service.slug),
+    title: `${service.name} | AutoGlass Pro`,
+    description: service.metaDescription,
+  };
+}
+
 export async function generateMetadata({ params }: ServicePageProps): Promise<Metadata> {
   const { slug } = await params;
   const service = getService(slug);
   if (!service) return {};
-  return {
-    title: `${service.name} | AutoGlass Pro`,
-    description: service.metaDescription,
-  };
+  return pageMetadata(serviceSeo(service));
 }
 
 /** Service detail page, built from the content data (FR-SERVICE-010). */
@@ -27,5 +35,10 @@ export default async function ServicePage({ params }: ServicePageProps) {
   const { slug } = await params;
   const service = getService(slug);
   if (!service) notFound();
-  return <ServiceDetail service={service} />;
+  return (
+    <>
+      <JsonLd data={pageStructuredData(serviceSeo(service))} />
+      <ServiceDetail service={service} />
+    </>
+  );
 }

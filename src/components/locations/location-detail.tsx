@@ -8,7 +8,7 @@ import { InfoNote } from "@/components/sections/info-note";
 import { PageHero } from "@/components/sections/page-hero";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { ButtonLink } from "@/components/ui/button";
-import { locations, type Location } from "@/content/locations";
+import { locationHref, locations, type Location } from "@/content/locations";
 import { locationPhoto } from "@/content/media";
 import {
   draftHeroSummary,
@@ -37,6 +37,7 @@ export function LocationDetail({ location }: { location: Location }) {
           { label: "Service Areas", href: "/service-areas" },
         ]}
         current={location.name}
+        currentHref={locationHref(location.slug)}
       />
       <PageHero
         eyebrow={servicesHeroEyebrow}
@@ -54,6 +55,7 @@ export function LocationDetail({ location }: { location: Location }) {
         }}
         items={[...location.faq, ...generalLocationFaq(location)]}
         tone="main"
+        structuredData={false}
       />
       <CtaSection heading={serviceQuoteCta} />
     </>

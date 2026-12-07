@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/json-ld";
+import { pageMetadata, pageStructuredData } from "@/lib/seo";
 import { pagePhotos } from "@/content/media";
 import { Container } from "@/components/layout/container";
 import { CtaSection } from "@/components/sections/cta-section";
@@ -10,16 +12,20 @@ import { TextSection } from "@/components/sections/text-section";
 import { insurancePage } from "@/content/insurance";
 import { serviceQuoteCta } from "@/content/services/pages";
 
-export const metadata: Metadata = {
+const seo = {
+  path: "/insurance",
   title: insurancePage.metaTitle,
   description: insurancePage.metaDescription,
-};
+} as const;
+
+export const metadata: Metadata = pageMetadata(seo);
 
 /** Insurance Information (Roadmap Phase 9, FR-INSURANCE-001 to FR-INSURANCE-007). */
 export default function InsurancePage() {
   const { hero, disclaimer, explanation, steps, faq } = insurancePage;
   return (
     <>
+      <JsonLd data={pageStructuredData(seo)} />
       <PageHero
         eyebrow={hero.eyebrow}
         title={hero.title}

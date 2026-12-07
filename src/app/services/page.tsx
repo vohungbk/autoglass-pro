@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/json-ld";
+import { pageMetadata, pageStructuredData } from "@/lib/seo";
 import { pagePhotos } from "@/content/media";
 import { CtaSection } from "@/components/sections/cta-section";
 import { FaqSection } from "@/components/sections/faq-section";
@@ -18,15 +20,20 @@ import {
   servicesOverviewPage,
 } from "@/content/services/pages";
 
-export const metadata: Metadata = {
+const seo = {
+  path: "/services",
   title: servicesOverviewPage.metaTitle,
   description: servicesOverviewPage.metaDescription,
-};
+  pageType: "CollectionPage",
+} as const;
+
+export const metadata: Metadata = pageMetadata(seo);
 
 /** Services Overview (Roadmap Phase 7). Section order follows the approved Figma Services Overview. */
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd data={pageStructuredData(seo)} />
       <PageHero
         eyebrow={servicesHeroEyebrow}
         title={servicesOverviewPage.hero.title}

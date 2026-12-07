@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Inter, Manrope } from "next/font/google";
 import { SiteLayout } from "@/components/layout/site-layout";
+import { robotsDirective, siteOrigin } from "@/lib/seo";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -26,13 +27,17 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-
+/**
+ * Site-wide defaults. Each page sets its own title, description, canonical and Open Graph through
+ * `pageMetadata`. The robots directive is set here too, so a response without page metadata
+ * (such as the Custom 404) is still `noindex`.
+ */
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(siteOrigin),
   title: "AutoGlass Pro",
   description:
     "AutoGlass Pro is a portfolio project: a modern automotive glass service website.",
+  robots: robotsDirective,
 };
 
 export default function RootLayout({

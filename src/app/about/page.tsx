@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/json-ld";
+import { pageMetadata, pageStructuredData } from "@/lib/seo";
 import { pagePhotos } from "@/content/media";
 import { CtaSection } from "@/components/sections/cta-section";
 import { FeatureSection } from "@/components/sections/feature-section";
@@ -10,16 +12,20 @@ import { aboutPage } from "@/content/about";
 import { serviceQuoteCta } from "@/content/services/pages";
 import { demoNotice } from "@/content/site";
 
-export const metadata: Metadata = {
+const seo = {
+  path: "/about",
   title: aboutPage.metaTitle,
   description: aboutPage.metaDescription,
-};
+} as const;
+
+export const metadata: Metadata = pageMetadata(seo);
 
 /** About Us (Roadmap Phase 9, FR-ABOUT-001 to FR-ABOUT-006). */
 export default function AboutPage() {
   const { hero, introduction, values, serviceModel } = aboutPage;
   return (
     <>
+      <JsonLd data={pageStructuredData(seo)} />
       <PageHero
         eyebrow={hero.eyebrow}
         title={hero.title}

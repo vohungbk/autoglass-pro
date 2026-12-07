@@ -46,6 +46,7 @@ export function ServiceDetail({ service }: { service: Service }) {
           { label: "Services", href: "/services" },
         ]}
         current={service.name}
+        currentHref={serviceHref(service.slug)}
       />
       <PageHero
         eyebrow={servicesHeroEyebrow}

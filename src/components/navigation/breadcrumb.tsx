@@ -1,19 +1,25 @@
 import Link from "next/link";
 import { Container } from "@/components/layout/container";
+import { JsonLd } from "@/components/seo/json-ld";
 import type { NavLink } from "@/content/navigation";
+import { breadcrumbStructuredData } from "@/lib/seo";
 
 type BreadcrumbProps = {
   /** Earlier levels, from Home down. Each one is a link. */
   trail: ReadonlyArray<NavLink>;
   /** Name of the current page. Plain text, marked as current. */
   current: string;
+  /** Path of the current page, used only in the breadcrumb structured data. */
+  currentHref: string;
 };
 
 /**
  * Visible breadcrumb trail (FR-GLOBAL-035). Used on service and location detail pages only.
  * Labels wrap on narrow screens, so there is no horizontal overflow.
+ * Also renders the `BreadcrumbList` structured data from the same trail (FR-GLOBAL-037), so the
+ * two never differ and only pages with a visible breadcrumb have it.
  */
-export function Breadcrumb({ trail, current }: BreadcrumbProps) {
+export function Breadcrumb({ trail, current, currentHref }: BreadcrumbProps) {
   return (
     <nav aria-label="Breadcrumb" className="border-b border-border-subtle bg-background-main">
       <Container>
@@ -38,6 +44,7 @@ export function Breadcrumb({ trail, current }: BreadcrumbProps) {
           </li>
         </ol>
       </Container>
+      <JsonLd data={breadcrumbStructuredData([...trail, { label: current, href: currentHref }])} />
     </nav>
   );
 }

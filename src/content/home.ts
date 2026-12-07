@@ -4,6 +4,13 @@
  * certifications, prices, warranties or availability promises.
  */
 
+/** Home page metadata (FR-GLOBAL-043, docs/10 Section 4). The description states that it is a demo. */
+export const homeMeta = {
+  title: "Automotive Glass Services Demo | AutoGlass Pro",
+  description:
+    "Explore automotive glass repair, replacement, and specialty service information. AutoGlass Pro is a portfolio demonstration, not a real business.",
+} as const;
+
 export const heroContent = {
   eyebrow: "AutoGlass Pro / Phoenix Metro, AZ",
   headline: ["Clear Vision", "Starts Here."],
