@@ -21,7 +21,7 @@ export function Header() {
       {/* Figma: 62px compact bar, 70px desktop bar. Logo 165x31.5 mobile, 190x36 tablet, 205x39 desktop. */}
       <Container className="flex min-h-[61px] items-center justify-between gap-4 py-2 desktop:min-h-[69px] desktop:gap-8">
         <div className="flex min-w-0">
-          <Logo surface="light" className="h-[31.5px] tablet:h-9 desktop:h-[39px]" />
+          <Logo surface="light" eager className="h-[31.5px] tablet:h-9 desktop:h-[39px]" />
         </div>
         <DesktopNavigation className="hidden desktop:block" />
         <div className="hidden items-center gap-3 desktop:flex">
