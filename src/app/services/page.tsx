@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import { pagePhotos } from "@/content/media";
 import { CtaSection } from "@/components/sections/cta-section";
 import { FaqSection } from "@/components/sections/faq-section";
-import { ImagePending } from "@/components/sections/image-pending";
 import { PageHero } from "@/components/sections/page-hero";
 import { ProcessSection } from "@/components/sections/process-section";
 import { ServiceAreasIntro } from "@/components/services/service-areas-intro";
@@ -32,7 +32,7 @@ export default function ServicesPage() {
         title={servicesOverviewPage.hero.title}
         description={servicesOverviewPage.hero.description}
         secondaryAction={{ label: "Explore Services", href: serviceDirectoryHref }}
-        media={<ImagePending className="hidden h-full min-h-[320px] tablet:block" />}
+        photo={pagePhotos.services}
       />
       <ServiceCategoriesSection />
       <ServiceDirectorySection />

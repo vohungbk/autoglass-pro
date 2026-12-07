@@ -1,40 +1,45 @@
 import { DesktopNavigation } from "@/components/navigation/desktop-navigation";
 import { MobileNavigation } from "@/components/navigation/mobile-navigation";
+import { ArrowNudge } from "@/components/ui/arrow-nudge";
 import { ButtonLink } from "@/components/ui/button";
 import { PhoneIcon } from "@/components/ui/icons";
 import { quoteCta } from "@/content/navigation";
 import { contact } from "@/content/site";
 import { Container } from "./container";
-import { Wordmark } from "./wordmark";
+import { Logo } from "./logo";
+import { StickyHeader } from "./sticky-header";
 
 /**
- * Global sticky header (FR-GLOBAL-001 to 015). It never hides on scroll.
- * Desktop (1200px and up): wordmark, primary navigation, phone, quote CTA.
- * Below 1200px: wordmark, phone, quote CTA, menu button that opens the drawer.
+ * Global sticky header (FR-GLOBAL-001 to 015), light surface as in Figma ("Global / Desktop header",
+ * "Global / Compact header"). It never hides on scroll; once scrolled it gets a stronger shadow.
+ * Desktop (1200px and up): logo, primary navigation, phone, quote CTA.
+ * Below 1200px: logo and the Menu button. The quote CTA and phone are in the menu drawer.
  */
 export function Header() {
   return (
-    <header
-      data-surface="dark"
-      className="sticky top-0 z-40 border-b border-brand-secondary bg-background-dark text-text-inverse"
-    >
-      {/* Below 768px the gaps are 0 and the wordmark is 16px, so all controls fit at 320px. */}
-      <Container className="flex min-h-16 items-center tablet:min-h-18 tablet:gap-3 desktop:gap-6">
-        <Wordmark className="mr-auto text-[16px] leading-5 tablet:text-h5 desktop:mr-0" />
-        <DesktopNavigation className="mr-auto hidden desktop:block" />
-        <a
-          href={contact.phoneHref}
-          aria-label={`Call ${contact.phoneDisplay}`}
-          className="text-nav transition-feedback inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-2 rounded-small text-text-inverse hover:text-brand-primary"
-        >
-          <PhoneIcon />
-          <span className="hidden tablet:inline">{contact.phoneDisplay}</span>
-        </a>
-        <ButtonLink href={quoteCta.href} size="sm" className="shrink-0">
-          {quoteCta.label}
-        </ButtonLink>
+    <StickyHeader>
+      {/* Figma: 62px compact bar, 70px desktop bar. Logo 165x31.5 mobile, 190x36 tablet, 205x39 desktop. */}
+      <Container className="flex min-h-[61px] items-center justify-between gap-4 py-2 desktop:min-h-[69px] desktop:gap-8">
+        <div className="flex min-w-0">
+          <Logo surface="light" className="h-[31.5px] tablet:h-9 desktop:h-[39px]" />
+        </div>
+        <DesktopNavigation className="hidden desktop:block" />
+        <div className="hidden items-center gap-3 desktop:flex">
+          <a
+            href={contact.phoneHref}
+            aria-label={`Call ${contact.phoneDisplay}`}
+            className="text-nav transition-feedback inline-flex min-h-[44px] items-center gap-2 rounded-pill px-3 text-text-link hover:bg-background-secondary"
+          >
+            <PhoneIcon className="size-4" />
+            {contact.phoneDisplay}
+          </a>
+          <ButtonLink href={quoteCta.href} className="group w-[180px] rounded-pill!">
+            {quoteCta.label}
+            <ArrowNudge />
+          </ButtonLink>
+        </div>
         <MobileNavigation className="shrink-0 desktop:hidden" />
       </Container>
-    </header>
+    </StickyHeader>
   );
 }

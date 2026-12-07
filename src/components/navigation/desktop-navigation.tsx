@@ -8,11 +8,22 @@ import { primaryNav, type PrimaryNavItem } from "@/content/navigation";
 import { cn } from "@/lib/cn";
 import { currentState } from "@/lib/navigation";
 
+/**
+ * Figma "Navigation / Primary item": navy text, light gray hover, 12 px side padding.
+ * A straight 2 px bar, 12 px in from each side, sits under the label. It is a pseudo-element with
+ * square ends, so the link keeps its own focus ring. On hover it grows from the left.
+ */
 const linkStyles =
-  "text-nav transition-feedback inline-flex min-h-[44px] items-center rounded-small border-b-2 px-2 text-text-inverse hover:text-brand-primary";
+  "text-nav transition-emphasis relative inline-flex min-h-[44px] items-center rounded-pill px-3 hover:bg-background-secondary hover:text-text-link after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:bg-text-link after:transition-[scale] after:duration-(--motion-emphasis) after:ease-entrance";
 
+/** Figma Active state: link-colored text and the full bar. */
+const currentStyles = "text-text-link after:scale-x-100";
+
+const idleStyles = "text-text-primary after:scale-x-0 hover:after:scale-x-100";
+
+/** Dropdown link: a cyan bar appears on the left and the label shifts right on hover. */
 const panelLinkStyles =
-  "text-body-small transition-feedback flex min-h-[40px] items-center rounded-small px-3 py-2 hover:bg-brand-secondary";
+  "text-body-small transition-emphasis relative flex min-h-[40px] items-center rounded-small px-3 py-2 hover:bg-background-secondary hover:text-text-link before:absolute before:inset-y-2 before:left-0 before:w-0.5 before:origin-center before:scale-y-0 before:bg-brand-primary before:transition-[scale] before:duration-(--motion-emphasis) hover:before:scale-y-100 motion-safe:hover:pl-4";
 
 /** Primary navigation for desktop widths (1200px and up). */
 export function DesktopNavigation({ className }: { className?: string }) {
@@ -40,7 +51,7 @@ function NavItemLink({ href, label, pathname }: { href: string; label: string; p
     <Link
       href={href}
       aria-current={current}
-      className={cn(linkStyles, current ? "border-brand-primary" : "border-transparent")}
+      className={cn(linkStyles, current ? currentStyles : idleStyles)}
     >
       {label}
     </Link>
@@ -107,17 +118,20 @@ function DropdownItem({ item, pathname }: { item: PrimaryNavItem; pathname: stri
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setState(state === "pinned" ? "closed" : "pinned")}
-        className="transition-feedback inline-flex size-[44px] items-center justify-center rounded-small text-text-inverse hover:text-brand-primary"
+        className={cn(
+          "transition-feedback inline-flex size-[44px] items-center justify-center rounded-pill hover:bg-background-secondary hover:text-text-link",
+          open ? "bg-background-secondary text-text-link" : "text-text-primary",
+        )}
       >
-        <ChevronDownIcon className={cn("transition-feedback", open && "rotate-180")} />
+        <ChevronDownIcon className={cn("transition-emphasis", open && "rotate-180")} />
       </button>
       {/* pt-2 keeps the pointer inside the item while it moves from the parent to the panel. */}
       <div id={panelId} hidden={!open} className="absolute top-full left-0 z-10 pt-2">
         <ul
           className={cn(
-            "w-72 rounded-medium border border-brand-secondary bg-background-dark p-2 shadow-elevated",
-            // Fades in on open. Closing is instant. Reduced motion sets the duration to 0 ms.
-            "transition-[opacity,translate] duration-(--motion-movement) ease-standard starting:opacity-0 motion-safe:starting:-translate-y-1",
+            "w-72 overflow-hidden rounded-medium border border-border-subtle bg-background-main p-2 shadow-elevated",
+            // Cyan top edge. Fades and drops in on open; closing is instant. Stays still with reduced motion.
+            "panel-open border-t-2 border-t-brand-primary",
           )}
         >
           {links.map((link) => {
@@ -128,7 +142,7 @@ function DropdownItem({ item, pathname }: { item: PrimaryNavItem; pathname: stri
                   href={link.href}
                   aria-current={current}
                   onClick={close}
-                  className={cn(panelLinkStyles, current ? "text-brand-primary" : "text-text-inverse")}
+                  className={cn(panelLinkStyles, current ? "text-text-link" : "text-text-primary")}
                 >
                   {link.label}
                 </Link>

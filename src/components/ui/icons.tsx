@@ -93,3 +93,36 @@ export function InfoIcon(props: IconProps) {
     </svg>
   );
 }
+
+/** Map pin. */
+export function MapPinIcon(props: IconProps) {
+  return (
+    <svg {...baseProps} {...props}>
+      <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" />
+      <circle cx="12" cy="9.5" r="2.5" />
+    </svg>
+  );
+}
+
+/** Arrow pointing up and to the right. */
+export function ArrowUpRightIcon(props: IconProps) {
+  return (
+    <svg {...baseProps} {...props}>
+      <path d="M7 17 17 7M8 7h9v9" />
+    </svg>
+  );
+}
+
+/** Plus sign whose vertical bar turns flat when `open`, so it reads as a minus sign. */
+export function PlusMinusIcon({ open, className, ...props }: IconProps & { open: boolean }) {
+  return (
+    <svg {...baseProps} className={className} {...props}>
+      <path d="M5 12h14" />
+      <path
+        d="M12 5v14"
+        className={`origin-center transition-emphasis ${open ? "rotate-90 opacity-0" : ""}`}
+        style={{ transformBox: "fill-box" }}
+      />
+    </svg>
+  );
+}

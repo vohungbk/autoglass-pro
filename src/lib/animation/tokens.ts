@@ -1,4 +1,4 @@
-import { EASE_STANDARD } from "./gsap";
+import { EASE_ENTRANCE, EASE_STANDARD } from "./gsap";
 
 /** Motion values in seconds, as GSAP expects. */
 export type MotionTokens = {
@@ -6,8 +6,12 @@ export type MotionTokens = {
   feedback: number;
   /** `--motion-movement`: elements that move or appear. */
   movement: number;
+  /** `--motion-reveal`: content that enters on scroll. */
+  reveal: number;
   /** GSAP ease name that mirrors `--ease-standard`. */
   ease: string;
+  /** GSAP ease name that mirrors `--ease-entrance`. */
+  entranceEase: string;
 };
 
 /** Converts a CSS time value such as "180ms" or "0.2s" to seconds. */
@@ -28,6 +32,8 @@ export function readMotionTokens(): MotionTokens {
   return {
     feedback: parseTime(styles.getPropertyValue("--motion-feedback"), 0.12),
     movement: parseTime(styles.getPropertyValue("--motion-movement"), 0.18),
+    reveal: parseTime(styles.getPropertyValue("--motion-reveal"), 0.9),
     ease: EASE_STANDARD,
+    entranceEase: EASE_ENTRANCE,
   };
 }

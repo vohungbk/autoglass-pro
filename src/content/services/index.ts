@@ -36,7 +36,7 @@ export type ServiceRoutingLink = {
   reason: string;
 };
 
-/** An approved image. None exists yet (OQ-20), so no service sets one. */
+/** A page image. When a service sets none, the page uses its photo from `content/media.ts`. */
 export type ServiceImage = {
   src: string;
   alt: string;

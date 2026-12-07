@@ -7,9 +7,9 @@ import { FaqSection } from "@/components/sections/faq-section";
 import { InfoNote } from "@/components/sections/info-note";
 import { PageHero } from "@/components/sections/page-hero";
 import { SectionHeading } from "@/components/sections/section-heading";
-import { ServiceMedia } from "@/components/services/service-media";
 import { ButtonLink } from "@/components/ui/button";
-import type { Location } from "@/content/locations";
+import { locations, type Location } from "@/content/locations";
+import { locationPhoto } from "@/content/media";
 import {
   draftHeroSummary,
   draftIntroduction,
@@ -43,7 +43,7 @@ export function LocationDetail({ location }: { location: Location }) {
         title={locationHeroTitle(location)}
         description={location.heroSummary ?? draftHeroSummary(location)}
         secondaryAction={locationDetailSections.heroSecondaryAction}
-        media={<ServiceMedia image={location.image} />}
+        photo={location.image ?? locationPhoto(locations.indexOf(location))}
       />
       <LocalIntroductionSection location={location} />
       <CoverageSection location={location} />

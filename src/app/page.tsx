@@ -6,6 +6,7 @@ import {
   ServicesOverviewSection,
   WhySection,
 } from "@/components/home/homepage-sections";
+import { ServiceTicker } from "@/components/home/service-ticker";
 import { CtaSection } from "@/components/sections/cta-section";
 import { FaqSection } from "@/components/sections/faq-section";
 import { ProcessSection } from "@/components/sections/process-section";
@@ -16,6 +17,7 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <ServiceTicker />
       <ServicesOverviewSection />
       <FeaturedServicesSection />
       <WhySection />
@@ -26,6 +28,7 @@ export default function HomePage() {
           description: processContent.description,
         }}
         steps={processContent.steps}
+        tone="secondary"
       />
       <ServiceAreasSection />
       <InsuranceSection />
@@ -37,6 +40,7 @@ export default function HomePage() {
         }}
         items={faqContent.items}
         defaultOpenIds={[faqContent.items[0].id]}
+        tone="main"
       />
       <CtaSection heading={finalCtaContent} />
     </>

@@ -24,8 +24,8 @@ import {
   serviceQuoteCta,
   servicesHeroEyebrow,
 } from "@/content/services/pages";
+import { photos, servicePhoto } from "@/content/media";
 import { ServiceAreasIntro } from "./service-areas-intro";
-import { ServiceMedia } from "./service-media";
 
 const serviceDetailLinkLabel = "Service details";
 
@@ -52,7 +52,7 @@ export function ServiceDetail({ service }: { service: Service }) {
         title={service.name}
         description={service.summary}
         secondaryAction={{ label: "Explore Services", href: "/services" }}
-        media={<ServiceMedia image={service.image} />}
+        photo={service.image ?? servicePhoto(service.slug)}
       />
       <IntroductionSection service={service} />
       {service.role === "overview" ? (
@@ -66,6 +66,7 @@ export function ServiceDetail({ service }: { service: Service }) {
             heading={serviceDetailSections.keyPoints}
             items={service.keyPoints}
             tone="secondary"
+            photo={servicePhoto(service.slug) === photos.workshop ? photos.darkWindshield : photos.workshop}
           />
           <ProcessSection heading={inquiryJourney.heading} steps={inquiryJourney.steps} />
         </>
@@ -133,6 +134,7 @@ function RoutingSection({ service }: { service: OverviewService }) {
                   href={serviceHref(target.slug)}
                   linkLabel={serviceDetailLinkLabel}
                   linkContext={target.name}
+                  photo={servicePhoto(target.slug)}
                 />
               </li>
             ))}

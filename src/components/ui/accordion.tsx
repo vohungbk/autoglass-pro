@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { useId, useState } from "react";
 import { cn } from "@/lib/cn";
-import { ChevronDownIcon } from "./icons";
+import { PlusMinusIcon } from "./icons";
 
 export type AccordionItemData = {
   id: string;
@@ -49,8 +49,18 @@ export function Accordion({
         return (
           <div
             key={item.id}
-            className="rounded-small border border-border-default bg-background-card has-[button:focus-visible]:outline-solid has-[button:focus-visible]:outline-[length:var(--focus-ring-width)] has-[button:focus-visible]:outline-offset-[var(--focus-ring-offset)] has-[button:focus-visible]:outline-border-focus"
+            className={cn(
+              "transition-emphasis relative overflow-hidden rounded-medium border bg-background-card has-[button:focus-visible]:outline-solid has-[button:focus-visible]:outline-[length:var(--focus-ring-width)] has-[button:focus-visible]:outline-offset-[var(--focus-ring-offset)] has-[button:focus-visible]:outline-border-focus",
+              open ? "border-brand-primary/60 shadow-card" : "border-border-subtle hover:border-border-default",
+            )}
           >
+            <span
+              aria-hidden="true"
+              className={cn(
+                "transition-emphasis absolute inset-y-0 left-0 w-1 origin-top bg-brand-primary",
+                open ? "scale-y-100" : "scale-y-0",
+              )}
+            />
             <Heading className="m-0">
               <button
                 type="button"
@@ -58,10 +68,19 @@ export function Accordion({
                 aria-expanded={open}
                 aria-controls={panelId}
                 onClick={() => toggle(item.id)}
-                className="text-label touch-target flex w-full items-center gap-4 p-4 text-left text-text-primary outline-none"
+                className="text-h5 touch-target flex w-full items-center gap-4 px-5 py-4 text-left text-text-primary outline-none tablet:px-6 tablet:py-5"
               >
                 <span className="flex-1">{item.question}</span>
-                <ChevronDownIcon className={cn("transition-feedback shrink-0", open && "rotate-180")} />
+                <span
+                  className={cn(
+                    "transition-emphasis inline-flex size-9 shrink-0 items-center justify-center rounded-pill border",
+                    open
+                      ? "border-brand-primary bg-brand-primary text-text-primary"
+                      : "border-border-default text-text-primary",
+                  )}
+                >
+                  <PlusMinusIcon open={open} className="size-4" />
+                </span>
               </button>
             </Heading>
             <div
@@ -69,7 +88,7 @@ export function Accordion({
               role="region"
               aria-labelledby={buttonId}
               hidden={!open}
-              className="text-body border-t border-border-subtle p-4 text-text-secondary transition-opacity duration-(--motion-movement) ease-standard starting:opacity-0"
+              className="text-body panel-open px-5 pb-5 text-text-secondary tablet:px-6 tablet:pb-6"
             >
               {item.answer}
             </div>

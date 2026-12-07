@@ -58,7 +58,7 @@ export type Location = LocationLink & {
   metaDescription?: string;
   /** Optional external map link (FR-LOCATION-019, Could). Not set for any location. */
   externalMapLink?: { label: string; href: string };
-  /** Approved hero image. Not set while OQ-20 is open. */
+  /** Hero image. When none is set, the page uses a shared regional photo from `content/media.ts`. */
   image?: ServiceImage;
 };
 

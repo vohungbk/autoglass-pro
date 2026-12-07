@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Container } from "@/components/layout/container";
+import { OrbitRings } from "@/components/decor/orbit-rings";
+import { PointerGlow } from "@/components/decor/pointer-glow";
 import { Section } from "@/components/layout/section";
 import { QuoteForm } from "@/components/forms/quote-form";
 import { SectionHeading } from "@/components/sections/section-heading";
@@ -16,14 +18,26 @@ import { contact, demoNotice } from "@/content/site";
 export function ContactHero() {
   const { hero } = contactPage;
   return (
-    <section data-surface="dark" className="bg-background-dark text-text-inverse">
+    <section
+      data-surface="dark"
+      className="relative isolate overflow-hidden bg-background-dark text-text-inverse"
+    >
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="dot-grid hero-fade absolute inset-y-0 left-0 w-1/2 opacity-40 [mask-image:linear-gradient(to_right,black,transparent)]" />
+        <OrbitRings className="hero-fade absolute top-1/2 right-[-220px] w-[640px] -translate-y-1/2 tablet:right-[-120px]" />
+        <div className="absolute bottom-0 left-0 h-px w-full bg-linear-to-r from-transparent via-brand-primary/50 to-transparent" />
+        <PointerGlow />
+      </div>
       <Container className="grid gap-10 py-16 tablet:grid-cols-2 tablet:py-20 desktop:gap-16">
         <div className="flex flex-col gap-6">
-          <p className="text-nav hero-rise text-text-link-inverse">{hero.eyebrow}</p>
+          <p className="text-nav hero-rise flex items-center gap-3 text-text-link-inverse">
+            <span aria-hidden="true" className="h-0.5 w-8 bg-brand-primary" />
+            {hero.eyebrow}
+          </p>
           <h1 className="text-display hero-settle [--hero-order:1]">{hero.title}</h1>
           <p className="text-body-large hero-rise text-text-inverse [--hero-order:2]">{hero.description}</p>
         </div>
-        <div className="hero-rise flex flex-col gap-3 [--hero-order:3] tablet:pt-10">
+        <div className="hero-rise flex flex-col gap-3 self-start rounded-large border border-white/15 bg-white/5 p-6 backdrop-blur-sm [--hero-order:3] tablet:mt-10">
           <p className="text-h4">{hero.asideTitle}</p>
           <p className="text-body text-text-inverse">{demoNotice}</p>
         </div>

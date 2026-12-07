@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import { pagePhotos } from "@/content/media";
 import { CtaSection } from "@/components/sections/cta-section";
 import { FeatureSection } from "@/components/sections/feature-section";
-import { ImagePending } from "@/components/sections/image-pending";
 import { InfoNote } from "@/components/sections/info-note";
 import { PageHero } from "@/components/sections/page-hero";
 import { TextSection } from "@/components/sections/text-section";
@@ -25,7 +25,7 @@ export default function AboutPage() {
         title={hero.title}
         description={hero.description}
         secondaryAction={hero.secondaryAction}
-        media={<ImagePending className="hidden h-full min-h-[320px] tablet:block" />}
+        photo={pagePhotos.about}
       />
       <TextSection heading={introduction.heading} paragraphs={introduction.paragraphs} />
       <FeatureSection heading={values.heading} items={values.items} tone="secondary" />

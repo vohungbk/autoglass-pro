@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import { pagePhotos } from "@/content/media";
 import { Container } from "@/components/layout/container";
 import { CtaSection } from "@/components/sections/cta-section";
 import { FaqSection } from "@/components/sections/faq-section";
-import { ImagePending } from "@/components/sections/image-pending";
 import { InfoNote } from "@/components/sections/info-note";
 import { PageHero } from "@/components/sections/page-hero";
 import { ProcessSection } from "@/components/sections/process-section";
@@ -25,7 +25,7 @@ export default function InsurancePage() {
         title={hero.title}
         description={hero.description}
         secondaryAction={hero.secondaryAction}
-        media={<ImagePending className="hidden h-full min-h-[320px] tablet:block" />}
+        photo={pagePhotos.insurance}
       />
       {/* Disclaimer directly below the hero, near the top of the page (FR-INSURANCE-003). */}
       <Container className="pt-12 tablet:pt-16">

@@ -1,19 +1,19 @@
 import type { MotionSetupArgs } from "@/hooks/use-motion";
 
 /** ScrollTrigger start for scroll reveals: the element's top reaches this point of the viewport. */
-export const REVEAL_START = "top 85%";
+export const REVEAL_START = "top 88%";
 
 /** Same point as `REVEAL_START`, as a share of the viewport height. */
-const REVEAL_START_RATIO = 0.85;
+const REVEAL_START_RATIO = 0.88;
 
-/** Default upward travel of a reveal, in px. Provisional (Phase 11): small enough to stay calm. */
-export const REVEAL_DISTANCE = 16;
+/** Default upward travel of a reveal, in px. Large enough to read as movement, not a flicker. */
+export const REVEAL_DISTANCE = 40;
 
-/** Default pause between staggered items, in units of the `--motion-feedback` token. */
-const STAGGER_STEP_IN_FEEDBACK = 0.5;
+/** Default pause between staggered items, in seconds. */
+const STAGGER_STEP = 0.1;
 
-/** Longest time from the first to the last staggered item, in units of `--motion-feedback`. */
-const STAGGER_MAX_SPREAD_IN_FEEDBACK = 3;
+/** Longest time from the first to the last staggered item, in seconds. */
+const STAGGER_MAX_SPREAD = 0.6;
 
 export type RevealOptions = {
   /** "scroll" waits until the element enters the viewport. "load" starts at once. */
@@ -29,12 +29,12 @@ export type RevealOptions = {
  * visible on load or a page restored at a scroll position. That content was painted by the server,
  * so it is not hidden again and animated: it would flicker.
  */
-function alreadyRevealed(anchor: Element): boolean {
+export function alreadyRevealed(anchor: Element): boolean {
   return anchor.getBoundingClientRect().top <= window.innerHeight * REVEAL_START_RATIO;
 }
 
 /**
- * Fades targets in and moves them up by `distance`, using the approved movement duration and easing.
+ * Fades targets in and moves them up by `distance`, with the reveal duration and entrance easing.
  * Call it inside a `useMotion` setup. `anchor` is the element that drives the ScrollTrigger.
  * A scroll reveal does nothing when the anchor is already in view.
  */
@@ -48,8 +48,8 @@ export function reveal(
   gsap.from(targets, {
     autoAlpha: 0,
     y: distance,
-    duration: tokens.movement,
-    ease: tokens.ease,
+    duration: tokens.reveal,
+    ease: tokens.entranceEase,
     stagger,
     clearProps: "opacity,visibility,transform",
     ...(trigger === "scroll"
@@ -59,12 +59,10 @@ export function reveal(
 }
 
 /**
- * Default stagger step in seconds for `count` items, derived from the approved feedback duration.
+ * Default stagger step in seconds for `count` items.
  * Long lists get a shorter step, so the whole group never takes longer than the maximum spread.
  */
-export function defaultStagger(tokens: MotionSetupArgs["tokens"], count = 2): number {
-  const step = tokens.feedback * STAGGER_STEP_IN_FEEDBACK;
-  if (count < 2) return step;
-  const maxSpread = tokens.feedback * STAGGER_MAX_SPREAD_IN_FEEDBACK;
-  return Math.min(step, maxSpread / (count - 1));
+export function defaultStagger(_tokens: MotionSetupArgs["tokens"], count = 2): number {
+  if (count < 2) return STAGGER_STEP;
+  return Math.min(STAGGER_STEP, STAGGER_MAX_SPREAD / (count - 1));
 }

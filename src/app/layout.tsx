@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Manrope } from "next/font/google";
+import { Instrument_Serif, Inter, Manrope } from "next/font/google";
 import { SiteLayout } from "@/components/layout/site-layout";
 import "./globals.css";
 
@@ -17,6 +17,15 @@ const inter = Inter({
   display: "swap",
 });
 
+/** Italic serif for the accent words of headings. Decorative styling only. */
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
+
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
@@ -30,7 +39,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${manrope.variable} ${inter.variable} scroll-pt-20`}>
+    <html lang="en" className={`${manrope.variable} ${inter.variable} ${instrumentSerif.variable} scroll-pt-20`}>
       <body className="flex min-h-dvh flex-col">
         <SiteLayout>{children}</SiteLayout>
       </body>

@@ -68,6 +68,8 @@
   /* Fonts. The CSS variables come from next/font in src/app/layout.tsx. */
   --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Accent words in headings: italic serif. */
+  --font-accent: var(--font-instrument-serif), ui-serif, Georgia, serif;
 
   /* Radius (radius/*) */
   --radius-small: 4px;
@@ -87,6 +89,8 @@
 
   /* Motion easing (motion/*) */
   --ease-standard: cubic-bezier(0, 0, 0.58, 1);
+  /* Entrance easing (Visual Experience Rework): fast start, long soft landing. */
+  --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root {
@@ -108,6 +112,11 @@
   /* Motion durations (motion/*). Figma stores seconds, the handoff uses milliseconds. */
   --motion-feedback: 120ms;
   --motion-movement: 180ms;
+  /* Visual Experience Rework: content and page entrances. Long enough to be seen, never blocking. */
+  --motion-reveal: 900ms;
+  --motion-entrance: 1000ms;
+  /* Interactive transitions that should read clearly (hover image zoom, card accents, accordion). */
+  --motion-emphasis: 400ms;
 }
 
 @media (width >= 48rem) {
@@ -136,6 +145,9 @@
   :root {
     --motion-feedback: 0ms;
     --motion-movement: 0ms;
+    --motion-reveal: 0ms;
+    --motion-entrance: 0ms;
+    --motion-emphasis: 0ms;
   }
 }
 
@@ -376,34 +388,223 @@
   transition-timing-function: var(--ease-standard);
 }
 
-/* Hero entrance (Phase 11). Pure CSS, so it starts with the first paint and never waits for
-   hydration. Set the order with [--hero-order:N]: each step waits half of --motion-feedback.
-   Only without a reduced motion preference. */
+/* Emphasis timing for hover image zoom, accent bars and indicator changes. */
+@utility transition-emphasis {
+  transition-property: color, background-color, border-color, box-shadow, opacity, translate, rotate, scale, width, height, clip-path;
+  transition-duration: var(--motion-emphasis);
+  transition-timing-function: var(--ease-entrance);
+}
+
+/* Hero entrance. Pure CSS, so it starts with the first paint and never waits for hydration.
+   Set the order with [--hero-order:N]: each step waits 90 ms. Only without a reduced motion preference. */
 @keyframes hero-rise {
   from {
     opacity: 0;
-    translate: 0 12px;
+    translate: 0 28px;
   }
 }
 
 @keyframes hero-settle {
   from {
-    translate: 0 12px;
+    translate: 0 28px;
+  }
+}
+
+/* The hero photo opens from the right edge while the image inside settles from a slight zoom. */
+@keyframes hero-media-open {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+@keyframes hero-media-settle {
+  from {
+    scale: 1.18;
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Decorative motion: slow ring rotation, floating dots, ticker loop. */
+@keyframes ring-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes dot-float {
+  from {
+    translate: 0 -6px;
+  }
+  to {
+    translate: 0 6px;
+  }
+}
+
+@keyframes marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+
+@keyframes panel-open {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
   }
 }
 
 /* Fades in and moves up. For supporting hero content. */
 @utility hero-rise {
   @media (prefers-reduced-motion: no-preference) {
-    animation: hero-rise var(--motion-movement) var(--ease-standard) both;
-    animation-delay: calc(var(--hero-order, 0) * var(--motion-feedback) / 2);
+    animation: hero-rise var(--motion-entrance) var(--ease-entrance) both;
+    animation-delay: calc(var(--hero-order, 0) * 90ms);
   }
 }
 
 /* Moves up only and stays fully visible. For the H1 and the main actions. */
 @utility hero-settle {
   @media (prefers-reduced-motion: no-preference) {
-    animation: hero-settle var(--motion-movement) var(--ease-standard) both;
-    animation-delay: calc(var(--hero-order, 0) * var(--motion-feedback) / 2);
+    animation: hero-settle var(--motion-entrance) var(--ease-entrance) both;
+    animation-delay: calc(var(--hero-order, 0) * 90ms);
   }
+}
+
+@utility hero-media-open {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: hero-media-open 1200ms var(--ease-entrance) 150ms both;
+  }
+}
+
+@utility hero-media-settle {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: hero-media-settle 1600ms var(--ease-entrance) 150ms both;
+  }
+}
+
+@utility hero-fade {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: hero-fade 1400ms var(--ease-entrance) 300ms both;
+  }
+}
+
+@utility ring-spin {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: ring-spin 80s linear infinite;
+  }
+}
+
+@utility dot-float {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: dot-float 5s ease-in-out infinite alternate;
+  }
+}
+
+/* Endless ticker. The track holds the items twice, so moving by half is a seamless loop.
+   Pauses on hover. With reduced motion the track stays still. */
+@utility marquee-track {
+  width: max-content;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: marquee 45s linear infinite;
+    &:hover {
+      animation-play-state: paused;
+    }
+  }
+}
+
+@utility panel-open {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: panel-open var(--motion-emphasis) var(--ease-entrance) both;
+  }
+}
+
+/* Dot grid used as a quiet decorative texture on dark surfaces. */
+@utility dot-grid {
+  background-image: radial-gradient(rgb(25 185 230 / 0.35) 1px, transparent 1.5px);
+  background-size: 18px 18px;
+}
+
+/* Hairline grid on light surfaces, faded toward the edges. */
+@utility line-grid {
+  background-image:
+    linear-gradient(to right, rgb(16 28 44 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(16 28 44 / 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+/* Circular photo entrance: grows from a smaller circle while it fades in. */
+@keyframes hero-pop {
+  from {
+    opacity: 0;
+    scale: 0.82;
+  }
+}
+
+/* Radar sweep and pulsing nodes for the service area diagram. */
+@keyframes radar-sweep {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes radar-ping {
+  from {
+    opacity: 0.7;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 2.6;
+  }
+}
+
+@utility hero-pop {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: hero-pop 1300ms var(--ease-entrance) 200ms both;
+  }
+}
+
+/* Counter-clockwise rotation for a second ring layer. */
+@utility ring-spin-reverse {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: ring-spin 120s linear infinite reverse;
+  }
+}
+
+@utility radar-sweep {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: radar-sweep 9s linear infinite;
+  }
+}
+
+@utility radar-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: radar-ping 2.4s var(--ease-entrance) infinite;
+    animation-delay: var(--ping-delay, 0ms);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+/* Diagonal stripes for the accent circle. */
+@utility stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgb(255 255 255 / 0.28) 0 2px,
+    transparent 2px 12px
+  );
+}
+
+/* A layer inside PointerParallax. Moves by up to --depth pixels with the pointer, then eases back. */
+@utility pointer-shift {
+  translate: calc(var(--px, 0) * var(--depth, 10) * 1px) calc(var(--py, 0) * var(--depth, 10) * 1px);
+  transition: translate 900ms var(--ease-entrance);
 }

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import { pagePhotos } from "@/content/media";
 import { CoverageIntroSection, ServicesGuideSection } from "@/components/locations/service-areas-overview";
 import { CtaSection } from "@/components/sections/cta-section";
 import { FaqSection } from "@/components/sections/faq-section";
-import { ImagePending } from "@/components/sections/image-pending";
 import { PageHero } from "@/components/sections/page-hero";
 import { RelatedContentSection } from "@/components/sections/related-content-section";
 import { locationHref, locations } from "@/content/locations";
@@ -24,7 +24,7 @@ export default function ServiceAreasPage() {
         title={hero.title}
         description={hero.description}
         secondaryAction={hero.secondaryAction}
-        media={<ImagePending className="hidden h-full min-h-[320px] tablet:block" />}
+        photo={pagePhotos.serviceAreas}
       />
       <CoverageIntroSection />
       <RelatedContentSection
@@ -36,6 +36,7 @@ export default function ServiceAreasPage() {
           linkLabel: directory.linkLabel,
         }))}
         tone="secondary"
+        pin
       />
       <ServicesGuideSection />
       <FaqSection heading={faq.heading} items={faq.items} />
