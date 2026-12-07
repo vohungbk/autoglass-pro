@@ -88,6 +88,7 @@ Components named in the technical spec but not built: RevealText, RevealImage, P
 - Use selector strings or refs inside the scope. Do not query the whole document.
 - Animate `opacity`, `transform`, `clip-path`, and SVG stroke values. Do not animate `width`, `height`, `top` or `left`.
 - One-time reveals use `once: true`. Scroll-linked effects use `scrub` (`Parallax`, `ProcessTimeline`).
+- Reveal animations animate `opacity` only for fading. Do not use GSAP `autoAlpha` or `visibility: hidden` on content that must stay accessible before it enters the viewport. Content stays available to screen readers and keyboard navigation before, during and after the reveal. Hidden content would drop out of the accessibility tree and the Tab order (Lighthouse `heading-order` audit).
 - Do not add Lenis or smooth scrolling. No smooth scrolling is used.
 - Do not add a second animation library.
 
@@ -151,7 +152,7 @@ export function Example() {
   const ref = useRef<HTMLDivElement>(null);
 
   useMotion(ref, ({ gsap, tokens }) => {
-    gsap.from(".badge", { autoAlpha: 0, duration: tokens.movement, ease: tokens.ease });
+    gsap.from(".badge", { opacity: 0, duration: tokens.movement, ease: tokens.ease });
   });
 
   return (
