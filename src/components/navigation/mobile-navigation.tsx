@@ -161,9 +161,13 @@ export function MobileNavigation({ className }: { className?: string }) {
                       className={cn(rowStyles, "justify-between", current ? "text-brand-primary" : "text-text-inverse")}
                     >
                       {item.label}
-                      <ChevronDownIcon className={cn(isExpanded && "rotate-180")} />
+                      <ChevronDownIcon className={cn("transition-feedback", isExpanded && "rotate-180")} />
                     </button>
-                    <ul id={groupId} hidden={!isExpanded} className="flex flex-col gap-1 pt-1 pb-2">
+                    <ul
+                      id={groupId}
+                      hidden={!isExpanded}
+                      className="flex flex-col gap-1 pt-1 pb-2 transition-opacity duration-(--motion-movement) ease-standard starting:opacity-0"
+                    >
                       {links.map((link) => {
                         const linkCurrent = pathname === link.href ? "page" : undefined;
                         return (

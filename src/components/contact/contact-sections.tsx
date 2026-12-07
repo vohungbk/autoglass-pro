@@ -9,18 +9,21 @@ import { contactPage } from "@/content/contact";
 import { locationOptions, quoteFormOptions, serviceOptions } from "@/content/quote-form-options";
 import { contact, demoNotice } from "@/content/site";
 
-/** Dark Contact hero with the page H1 and the demonstration statement (Figma "Contact hero"). Not animated. */
+/**
+ * Dark Contact hero with the page H1 and the demonstration statement (Figma "Contact hero").
+ * Only the CSS entrance of the other heroes. The H1 stays fully visible.
+ */
 export function ContactHero() {
   const { hero } = contactPage;
   return (
     <section data-surface="dark" className="bg-background-dark text-text-inverse">
       <Container className="grid gap-10 py-16 tablet:grid-cols-2 tablet:py-20 desktop:gap-16">
         <div className="flex flex-col gap-6">
-          <p className="text-nav text-text-link-inverse">{hero.eyebrow}</p>
-          <h1 className="text-display">{hero.title}</h1>
-          <p className="text-body-large text-text-inverse">{hero.description}</p>
+          <p className="text-nav hero-rise text-text-link-inverse">{hero.eyebrow}</p>
+          <h1 className="text-display hero-settle [--hero-order:1]">{hero.title}</h1>
+          <p className="text-body-large hero-rise text-text-inverse [--hero-order:2]">{hero.description}</p>
         </div>
-        <div className="flex flex-col gap-3 tablet:pt-10">
+        <div className="hero-rise flex flex-col gap-3 [--hero-order:3] tablet:pt-10">
           <p className="text-h4">{hero.asideTitle}</p>
           <p className="text-body text-text-inverse">{demoNotice}</p>
         </div>

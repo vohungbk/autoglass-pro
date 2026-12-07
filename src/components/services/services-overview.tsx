@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Reveal } from "@/components/animations/reveal";
+import { StaggerContainer } from "@/components/animations/stagger-container";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { ImagePending } from "@/components/sections/image-pending";
@@ -20,18 +21,23 @@ export function ServiceCategoriesSection() {
   return (
     <Section>
       <Container>
-        <Reveal className="flex flex-col gap-8">
-          <SectionHeading {...servicesOverviewPage.categories} className="max-w-[640px]" />
-          <ul className="grid gap-4 tablet:grid-cols-3">
+        <div className="flex flex-col gap-8">
+          <Reveal>
+            <SectionHeading {...servicesOverviewPage.categories} className="max-w-[640px]" />
+          </Reveal>
+          <StaggerContainer as="ul" className="grid gap-4 tablet:grid-cols-3">
             {serviceGroups.map((group) => (
               <li key={group.id} className="flex">
                 <Link
                   href={`#${groupAnchor(group.id)}`}
-                  className="transition-feedback flex min-h-[44px] w-full flex-col gap-1 rounded-medium border border-border-subtle bg-background-secondary px-5 py-4 text-text-primary hover:border-border-default"
+                  className="group transition-feedback flex min-h-[44px] w-full flex-col gap-1 rounded-medium border border-border-subtle bg-background-secondary px-5 py-4 text-text-primary hover:border-border-default motion-safe:hover:-translate-y-0.5"
                 >
                   <span className="text-h4 flex items-center justify-between gap-2">
                     {group.label}
-                    <span aria-hidden="true" className="text-text-link">
+                    <span
+                      aria-hidden="true"
+                      className="transition-feedback text-text-link motion-safe:group-hover:translate-y-0.5"
+                    >
                       ↓
                     </span>
                   </span>
@@ -39,8 +45,8 @@ export function ServiceCategoriesSection() {
                 </Link>
               </li>
             ))}
-          </ul>
-        </Reveal>
+          </StaggerContainer>
+        </div>
       </Container>
     </Section>
   );
@@ -55,11 +61,11 @@ export function ServiceDirectorySection() {
           <SectionHeading {...servicesOverviewPage.directory} className="max-w-[680px]" />
         </Reveal>
         {serviceGroups.map((group) => (
-          <Reveal key={group.id} className="flex flex-col gap-6">
+          <div key={group.id} className="flex flex-col gap-6">
             <h3 id={groupAnchor(group.id)} className="text-h3">
               {group.label}
             </h3>
-            <ul className="grid gap-6 tablet:grid-cols-2 desktop:grid-cols-3">
+            <StaggerContainer as="ul" className="grid gap-6 tablet:grid-cols-2 desktop:grid-cols-3">
               {servicesInGroup(group.id).map((service) => (
                 <li key={service.slug} className="flex">
                   <ServiceCard
@@ -72,8 +78,8 @@ export function ServiceDirectorySection() {
                   />
                 </li>
               ))}
-            </ul>
-          </Reveal>
+            </StaggerContainer>
+          </div>
         ))}
       </Container>
     </Section>

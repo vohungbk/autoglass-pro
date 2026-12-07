@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/animations/reveal";
+import { StaggerContainer } from "@/components/animations/stagger-container";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { Breadcrumb } from "@/components/navigation/breadcrumb";
@@ -119,9 +120,11 @@ function RoutingSection({ service }: { service: OverviewService }) {
   return (
     <Section tone="secondary">
       <Container>
-        <Reveal className="flex flex-col gap-10">
-          <SectionHeading {...serviceDetailSections.routing} className="max-w-[680px]" />
-          <ul className="grid gap-6 tablet:grid-cols-2 desktop:grid-cols-3">
+        <div className="flex flex-col gap-10">
+          <Reveal>
+            <SectionHeading {...serviceDetailSections.routing} className="max-w-[680px]" />
+          </Reveal>
+          <StaggerContainer as="ul" className="grid gap-6 tablet:grid-cols-2 desktop:grid-cols-3">
             {targets.map(({ service: target, reason }) => (
               <li key={target.slug} className="flex">
                 <ServiceCard
@@ -133,8 +136,8 @@ function RoutingSection({ service }: { service: OverviewService }) {
                 />
               </li>
             ))}
-          </ul>
-        </Reveal>
+          </StaggerContainer>
+        </div>
       </Container>
     </Section>
   );

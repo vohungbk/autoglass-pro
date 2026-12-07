@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Reveal } from "@/components/animations/reveal";
+import { StaggerContainer } from "@/components/animations/stagger-container";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
@@ -21,7 +22,7 @@ import {
 } from "@/content/home";
 import { locationHref, locations } from "@/content/locations";
 
-/** Hero. Above the fold, so it is not animated. */
+/** Hero. Above the fold, so it has only the CSS entrance of `PageHero`. */
 export function HeroSection() {
   return (
     <PageHero
@@ -43,24 +44,29 @@ export function ServicesOverviewSection() {
   return (
     <Section>
       <Container>
-        <Reveal className="flex flex-col gap-8">
-          <SectionHeading {...servicesOverviewContent} className="max-w-[640px]" />
-          <ul className="grid gap-4 tablet:grid-cols-3">
+        <div className="flex flex-col gap-8">
+          <Reveal>
+            <SectionHeading {...servicesOverviewContent} className="max-w-[640px]" />
+          </Reveal>
+          <StaggerContainer as="ul" className="grid gap-4 tablet:grid-cols-3">
             {serviceCategories.map((category) => (
               <li key={category.name}>
                 <Link
                   href="/services"
-                  className="text-h4 transition-feedback flex min-h-[44px] items-center justify-between rounded-medium border border-border-subtle bg-background-secondary px-5 py-4 text-text-primary hover:border-border-default"
+                  className="group text-h4 transition-feedback flex min-h-[44px] items-center justify-between rounded-medium border border-border-subtle bg-background-secondary px-5 py-4 text-text-primary hover:border-border-default motion-safe:hover:-translate-y-0.5"
                 >
                   {category.name}
-                  <span aria-hidden="true" className="text-text-link">
+                  <span
+                    aria-hidden="true"
+                    className="transition-feedback text-text-link motion-safe:group-hover:translate-x-1"
+                  >
                     →
                   </span>
                 </Link>
               </li>
             ))}
-          </ul>
-        </Reveal>
+          </StaggerContainer>
+        </div>
       </Container>
     </Section>
   );
@@ -71,9 +77,11 @@ export function FeaturedServicesSection() {
   return (
     <Section tone="secondary">
       <Container>
-        <Reveal className="flex flex-col gap-10">
-          <SectionHeading {...featuredServicesContent} className="max-w-[680px]" />
-          <ul className="grid gap-6 tablet:grid-cols-3">
+        <div className="flex flex-col gap-10">
+          <Reveal>
+            <SectionHeading {...featuredServicesContent} className="max-w-[680px]" />
+          </Reveal>
+          <StaggerContainer as="ul" className="grid gap-6 tablet:grid-cols-3">
             {serviceCategories.map((category) => (
               <li key={category.name} className="flex">
                 <ServiceCard
@@ -85,8 +93,8 @@ export function FeaturedServicesSection() {
                 />
               </li>
             ))}
-          </ul>
-        </Reveal>
+          </StaggerContainer>
+        </div>
       </Container>
     </Section>
   );

@@ -109,11 +109,17 @@ function DropdownItem({ item, pathname }: { item: PrimaryNavItem; pathname: stri
         onClick={() => setState(state === "pinned" ? "closed" : "pinned")}
         className="transition-feedback inline-flex size-[44px] items-center justify-center rounded-small text-text-inverse hover:text-brand-primary"
       >
-        <ChevronDownIcon className={cn(open && "rotate-180")} />
+        <ChevronDownIcon className={cn("transition-feedback", open && "rotate-180")} />
       </button>
       {/* pt-2 keeps the pointer inside the item while it moves from the parent to the panel. */}
       <div id={panelId} hidden={!open} className="absolute top-full left-0 z-10 pt-2">
-        <ul className="w-72 rounded-medium border border-brand-secondary bg-background-dark p-2 shadow-elevated">
+        <ul
+          className={cn(
+            "w-72 rounded-medium border border-brand-secondary bg-background-dark p-2 shadow-elevated",
+            // Fades in on open. Closing is instant. Reduced motion sets the duration to 0 ms.
+            "transition-[opacity,translate] duration-(--motion-movement) ease-standard starting:opacity-0 motion-safe:starting:-translate-y-1",
+          )}
+        >
           {links.map((link) => {
             const current = pathname === link.href ? "page" : undefined;
             return (

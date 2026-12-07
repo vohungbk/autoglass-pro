@@ -367,9 +367,43 @@
   min-height: var(--size-touch-min);
 }
 
-/* Feedback timing (motion/feedback). Reduced motion sets the duration to 0 ms. */
+/* Feedback timing (motion/feedback). Reduced motion sets the duration to 0 ms.
+   translate and rotate cover small hover nudges and chevron turns. Movement itself is added
+   only with motion-safe: classes, so reduced motion keeps elements in place. */
 @utility transition-feedback {
-  transition-property: color, background-color, border-color, box-shadow;
+  transition-property: color, background-color, border-color, box-shadow, translate, rotate;
   transition-duration: var(--motion-feedback);
   transition-timing-function: var(--ease-standard);
+}
+
+/* Hero entrance (Phase 11). Pure CSS, so it starts with the first paint and never waits for
+   hydration. Set the order with [--hero-order:N]: each step waits half of --motion-feedback.
+   Only without a reduced motion preference. */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    translate: 0 12px;
+  }
+}
+
+/* Fades in and moves up. For supporting hero content. */
+@utility hero-rise {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: hero-rise var(--motion-movement) var(--ease-standard) both;
+    animation-delay: calc(var(--hero-order, 0) * var(--motion-feedback) / 2);
+  }
+}
+
+/* Moves up only and stays fully visible. For the H1 and the main actions. */
+@utility hero-settle {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: hero-settle var(--motion-movement) var(--ease-standard) both;
+    animation-delay: calc(var(--hero-order, 0) * var(--motion-feedback) / 2);
+  }
 }

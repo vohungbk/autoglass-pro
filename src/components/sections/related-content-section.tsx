@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Reveal } from "@/components/animations/reveal";
+import { StaggerContainer } from "@/components/animations/stagger-container";
 import { Container } from "@/components/layout/container";
 import { Section, type SectionTone } from "@/components/layout/section";
 import { SectionHeading, type SectionHeadingContent } from "./section-heading";
@@ -37,14 +38,16 @@ export function RelatedContentSection({
   return (
     <Section tone={tone}>
       <Container>
-        <Reveal className="flex flex-col gap-10">
-          <SectionHeading {...heading} className="max-w-[680px]" />
-          <ul className="grid gap-4 tablet:grid-cols-2 desktop:grid-cols-4">
+        <div className="flex flex-col gap-10">
+          <Reveal>
+            <SectionHeading {...heading} className="max-w-[680px]" />
+          </Reveal>
+          <StaggerContainer as="ul" className="grid gap-4 tablet:grid-cols-2 desktop:grid-cols-4">
             {items.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="transition-feedback flex min-h-[104px] flex-col justify-between gap-2 rounded-medium border border-border-default bg-background-card p-4 hover:border-border-strong"
+                  className="transition-feedback flex min-h-[104px] flex-col justify-between gap-2 rounded-medium border border-border-default bg-background-card p-4 hover:border-border-strong hover:shadow-card motion-safe:hover:-translate-y-0.5"
                 >
                   {item.meta ? (
                     <span className="flex flex-col gap-1">
@@ -58,9 +61,9 @@ export function RelatedContentSection({
                 </Link>
               </li>
             ))}
-          </ul>
-          {action ? <div>{action}</div> : null}
-        </Reveal>
+          </StaggerContainer>
+          {action ? <Reveal>{action}</Reveal> : null}
+        </div>
       </Container>
     </Section>
   );

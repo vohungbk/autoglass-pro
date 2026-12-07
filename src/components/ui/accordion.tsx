@@ -61,7 +61,7 @@ export function Accordion({
                 className="text-label touch-target flex w-full items-center gap-4 p-4 text-left text-text-primary outline-none"
               >
                 <span className="flex-1">{item.question}</span>
-                <ChevronDownIcon className={cn("shrink-0", open && "rotate-180")} />
+                <ChevronDownIcon className={cn("transition-feedback shrink-0", open && "rotate-180")} />
               </button>
             </Heading>
             <div
@@ -69,7 +69,7 @@ export function Accordion({
               role="region"
               aria-labelledby={buttonId}
               hidden={!open}
-              className="text-body border-t border-border-subtle p-4 text-text-secondary"
+              className="text-body border-t border-border-subtle p-4 text-text-secondary transition-opacity duration-(--motion-movement) ease-standard starting:opacity-0"
             >
               {item.answer}
             </div>

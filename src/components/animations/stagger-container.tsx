@@ -29,10 +29,11 @@ export function StaggerContainer({
     (args) => {
       const container = ref.current;
       if (!container || container.children.length === 0) return;
-      reveal(args, container, Array.from(container.children), {
+      const items = Array.from(container.children);
+      reveal(args, container, items, {
         trigger,
         distance,
-        stagger: stagger ?? defaultStagger(args.tokens),
+        stagger: stagger ?? defaultStagger(args.tokens, items.length),
       });
     },
     [trigger, distance, stagger],

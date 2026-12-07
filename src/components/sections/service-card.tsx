@@ -28,7 +28,10 @@ export function ServiceCard({
 }: ServiceCardProps) {
   const Heading = `h${headingLevel}` as const;
   return (
-    <Card as="article" className="flex w-full flex-col gap-4">
+    <Card
+      as="article"
+      className="transition-feedback flex w-full flex-col gap-4 has-[a:hover]:border-border-default has-[a:hover]:shadow-card"
+    >
       {media}
       <Heading className="text-h4">{title}</Heading>
       <p className="text-body-small flex-1 text-text-secondary">{description}</p>

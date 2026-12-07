@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/animations/reveal";
+import { StaggerContainer } from "@/components/animations/stagger-container";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/layout/container";
 import { Section, type SectionTone } from "@/components/layout/section";
@@ -25,9 +26,11 @@ export function ProcessSection({ heading, steps, tone = "main" }: ProcessSection
   return (
     <Section tone={tone}>
       <Container>
-        <Reveal className="grid gap-10 tablet:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] tablet:gap-12">
-          <SectionHeading {...heading} />
-          <ol className="flex flex-col gap-4">
+        <div className="grid gap-10 tablet:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] tablet:gap-12">
+          <Reveal>
+            <SectionHeading {...heading} />
+          </Reveal>
+          <StaggerContainer as="ol" className="flex flex-col gap-4">
             {steps.map((step, index) => (
               <li key={step.title}>
                 <Card className="flex gap-4">
@@ -41,8 +44,8 @@ export function ProcessSection({ heading, steps, tone = "main" }: ProcessSection
                 </Card>
               </li>
             ))}
-          </ol>
-        </Reveal>
+          </StaggerContainer>
+        </div>
       </Container>
     </Section>
   );
