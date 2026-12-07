@@ -1,8 +1,28 @@
+import {
+  FaqSection,
+  FeaturedServicesSection,
+  FinalCtaSection,
+  HeroSection,
+  InsuranceSection,
+  ProcessSection,
+  ServiceAreasSection,
+  ServicesOverviewSection,
+  WhySection,
+} from "@/components/home/homepage-sections";
+
+/** Homepage (Roadmap Phase 5). Section order follows the approved Figma Homepage design. */
 export default function HomePage() {
   return (
-    <div className="flex min-h-[50vh] flex-col items-center justify-center gap-2 p-6 text-center">
-      <h1 className="text-2xl font-semibold">AutoGlass Pro</h1>
-      <p>Project foundation is running. Phase 0B placeholder.</p>
-    </div>
+    <>
+      <HeroSection />
+      <ServicesOverviewSection />
+      <FeaturedServicesSection />
+      <WhySection />
+      <ProcessSection />
+      <ServiceAreasSection />
+      <InsuranceSection />
+      <FaqSection />
+      <FinalCtaSection />
+    </>
   );
 }
