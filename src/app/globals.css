@@ -1,11 +1,375 @@
 @import "tailwindcss";
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+/*
+ * AutoGlass Pro design tokens (Roadmap Phase 2).
+ * Source: approved Figma variables, file "AutoGlass Pro" (Design Token Reference + Developer Handoff).
+ * Figma token names are flattened to kebab-case: color/text/primary -> --color-text-primary.
+ * Spacing uses Tailwind's 4px multiplier. The approved scale is
+ * 0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 72, 96, 128 px = 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 18, 24, 32 units.
+ */
+
+@theme inline {
+  /* Reset Tailwind defaults so only approved values exist. */
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --breakpoint-*: initial;
+  --font-*: initial;
+  --ease-*: initial;
+
+  /* Brand palette (raw values, color/palette/*) */
+  --color-midnight-navy: #101c2c;
+  --color-electric-cyan: #19b9e6;
+  --color-pure-white: #ffffff;
+  --color-cool-gray: #f3f6f9;
+  --color-slate: #26374a;
+  --color-steel-gray: #64748b;
+  --color-success-green: #16a36a;
+  --color-cyan-deep: #067596;
+
+  /* Brand roles (color/brand/*) */
+  --color-brand-primary: #19b9e6;
+  --color-brand-primary-hover: #12add8;
+  --color-brand-primary-active: #0fa2cc;
+  --color-brand-secondary: #26374a;
+  --color-brand-dark-surface: #101c2c;
+
+  /* Text (color/text/*) */
+  --color-text-primary: #101c2c;
+  --color-text-secondary: #26374a;
+  --color-text-inverse: #ffffff;
+  --color-text-link: #067596;
+  --color-text-link-inverse: #19b9e6;
+  --color-text-disabled: #526277;
+
+  /* Backgrounds (color/background/*) */
+  --color-background-main: #ffffff;
+  --color-background-secondary: #f3f6f9;
+  --color-background-muted: #e7edf3;
+  --color-background-card: #ffffff;
+  --color-background-dark: #101c2c;
+
+  /* Borders (color/border/*) */
+  --color-border-subtle: #d9e2ec;
+  --color-border-default: #78899d;
+  --color-border-strong: #26374a;
+  --color-border-focus: #067596;
+
+  /* Feedback (color/feedback/*) */
+  --color-feedback-error: #a32937;
+  --color-feedback-error-background: #fdecef;
+  --color-feedback-information: #126782;
+  --color-feedback-information-background: #e2f5fb;
+  --color-feedback-success: #11744c;
+  --color-feedback-success-background: #e5f5ed;
+  --color-feedback-warning: #855300;
+  --color-feedback-warning-background: #fff4d6;
+
+  /* Fonts. The CSS variables come from next/font in src/app/layout.tsx. */
+  --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Radius (radius/*) */
+  --radius-small: 4px;
+  --radius-medium: 8px;
+  --radius-large: 12px;
+  --radius-pill: 999px;
+
+  /* Elevation (AutoGlass Pro/Shadow/*) */
+  --shadow-subtle: 0 1px 2px 0 rgb(16 28 44 / 0.08);
+  --shadow-card: 0 4px 12px 0 rgb(16 28 44 / 0.1);
+  --shadow-elevated: 0 8px 24px 0 rgb(16 28 44 / 0.14);
+
+  /* Breakpoints (mobile-first min-width). Mobile is the base, 0-767px. */
+  --breakpoint-tablet: 48rem; /* 768px */
+  --breakpoint-desktop: 75rem; /* 1200px */
+  --breakpoint-wide: 96rem; /* 1536px */
+
+  /* Motion easing (motion/*) */
+  --ease-standard: cubic-bezier(0, 0, 0.58, 1);
 }
 
-body {
-  margin: 0;
+:root {
+  /* Layout (layout/*) */
+  --layout-content-max: 1280px;
+  --layout-padding: 20px; /* mobile */
+  --layout-section-gap: 48px; /* mobile */
+
+  /* Sizing, focus and border (size/*, focus/*, border/*, icon/*) */
+  --size-touch-min: 44px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --border-default-width: 1px;
+  --border-emphasized-width: 2px;
+  --icon-size-md: 20px;
+  --icon-size-lg: 24px;
+  --icon-stroke-default: 2;
+
+  /* Motion durations (motion/*). Figma stores seconds, the handoff uses milliseconds. */
+  --motion-feedback: 120ms;
+  --motion-movement: 180ms;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --layout-padding: 32px; /* tablet */
+    --layout-section-gap: 72px;
+  }
+}
+
+@media (width >= 75rem) {
+  :root {
+    --layout-padding: 48px; /* desktop */
+    --layout-section-gap: 96px;
+  }
+}
+
+@media (width >= 96rem) {
+  :root {
+    --layout-padding: 64px; /* wide */
+    --layout-section-gap: 96px;
+  }
+}
+
+/* Reduced motion: handoff sets movement and feedback timing to 0 ms. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-feedback: 0ms;
+    --motion-movement: 0ms;
+  }
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-background-main);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 24px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Focus: 2 px ring with 2 px offset. Dark surfaces use the inverse link color. */
+  :focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-border-focus);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  [data-surface="dark"] :focus-visible {
+    outline-color: var(--color-text-link-inverse);
+  }
+}
+
+/*
+ * Type styles (AutoGlass Pro/Type/*). Mobile first. Tablet from 768px, desktop from 1200px.
+ * Wide screens inherit desktop typography.
+ * Letter spacing is in px as stored in Figma. Where Figma gives no value (display, h1 tablet and
+ * mobile), none is set.
+ */
+@utility text-display {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 36px;
+  line-height: 44px;
+  @media (width >= 48rem) {
+    font-size: 48px;
+    line-height: 56px;
+  }
+  @media (width >= 75rem) {
+    font-size: 64px;
+    line-height: 72px;
+  }
+}
+
+@utility text-h1 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 40px;
+  @media (width >= 48rem) {
+    font-size: 40px;
+    line-height: 48px;
+  }
+  @media (width >= 75rem) {
+    font-size: 48px;
+    line-height: 56px;
+    letter-spacing: -1.2px;
+  }
+}
+
+@utility text-h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 36px;
+  letter-spacing: -0.55px;
+  @media (width >= 48rem) {
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: -0.65px;
+  }
+  @media (width >= 75rem) {
+    font-size: 36px;
+    line-height: 44px;
+    letter-spacing: -0.75px;
+  }
+}
+
+@utility text-h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.35px;
+  @media (width >= 48rem) {
+    font-size: 26px;
+    line-height: 34px;
+    letter-spacing: -0.45px;
+  }
+  @media (width >= 75rem) {
+    font-size: 28px;
+    line-height: 36px;
+    letter-spacing: -0.5px;
+  }
+}
+
+@utility text-h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -0.2px; /* approved for desktop; reused for tablet and mobile */
+  @media (width >= 48rem) {
+    font-size: 22px;
+    line-height: 30px;
+  }
+}
+
+@utility text-h5 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 26px;
+}
+
+@utility text-body-large {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  @media (width >= 48rem) {
+    font-size: 17px;
+    line-height: 26px;
+  }
+  @media (width >= 75rem) {
+    font-size: 18px;
+    line-height: 28px;
+  }
+}
+
+@utility text-body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@utility text-body-small {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+@utility text-caption {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 0.15px;
+}
+
+@utility text-breadcrumb {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+@utility text-nav {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+@utility text-button {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@utility text-label {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@utility text-helper {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@utility text-input {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@utility text-error {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* Page container: content max 1280 px before page padding (layout/content-max). */
+@utility page-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: calc(var(--layout-content-max) + 2 * var(--layout-padding));
+  padding-inline: var(--layout-padding);
+}
+
+/* Vertical rhythm between page sections (grid section gap). */
+@utility section-spacing {
+  padding-block: var(--layout-section-gap);
+}
+
+/* Minimum touch target (size/touch-min). */
+@utility touch-target {
+  min-height: var(--size-touch-min);
+}
+
+/* Feedback timing (motion/feedback). Reduced motion sets the duration to 0 ms. */
+@utility transition-feedback {
+  transition-property: color, background-color, border-color, box-shadow;
+  transition-duration: var(--motion-feedback);
+  transition-timing-function: var(--ease-standard);
 }
