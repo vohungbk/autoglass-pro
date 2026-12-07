@@ -56,13 +56,14 @@ export function ProcessTimeline({ steps }: { steps: ReadonlyArray<ProcessStep> }
     });
 
     if (!alreadyRevealed(root)) {
+      // Opacity only, so the steps stay in the accessibility tree before they appear.
       gsap.from(items, {
-        autoAlpha: 0,
+        opacity: 0,
         y: 32,
         duration: tokens.reveal,
         ease: tokens.entranceEase,
         stagger: 0.12,
-        clearProps: "opacity,visibility,transform",
+        clearProps: "opacity,transform",
         scrollTrigger: { trigger: root, start: REVEAL_START, once: true },
       });
     }

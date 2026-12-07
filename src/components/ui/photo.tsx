@@ -6,7 +6,10 @@ type PhotoProps = {
   photo: PhotoData;
   /** Rendered width hints for the responsive image, for example "(width >= 768px) 50vw, 100vw". */
   sizes: string;
-  /** Loads the image early and at higher quality. Use only for the photo in the first screen. */
+  /**
+   * Preloads the image with high fetch priority and at higher quality. Use only for the photo in
+   * the first screen, which is the LCP element of the page hero.
+   */
   priority?: boolean;
   /** Frame classes: size, aspect ratio, radius. The frame clips the image. */
   className?: string;
@@ -24,6 +27,7 @@ export function Photo({ photo, sizes, priority = false, className, imageClassNam
         fill
         sizes={sizes}
         preload={priority}
+        fetchPriority={priority ? "high" : undefined}
         quality={priority ? 90 : 75}
         className={cn("object-cover", imageClassName)}
       />

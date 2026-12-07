@@ -37,6 +37,9 @@ export function alreadyRevealed(anchor: Element): boolean {
  * Fades targets in and moves them up by `distance`, with the reveal duration and entrance easing.
  * Call it inside a `useMotion` setup. `anchor` is the element that drives the ScrollTrigger.
  * A scroll reveal does nothing when the anchor is already in view.
+ * Only opacity is animated, never `visibility`: content waiting for its reveal stays in the
+ * accessibility tree and in the Tab order, so headings and links below the fold are not hidden
+ * from assistive technology or keyboard users.
  */
 export function reveal(
   { gsap, tokens }: MotionSetupArgs,
@@ -46,12 +49,12 @@ export function reveal(
 ): void {
   if (trigger === "scroll" && alreadyRevealed(anchor)) return;
   gsap.from(targets, {
-    autoAlpha: 0,
+    opacity: 0,
     y: distance,
     duration: tokens.reveal,
     ease: tokens.entranceEase,
     stagger,
-    clearProps: "opacity,visibility,transform",
+    clearProps: "opacity,transform",
     ...(trigger === "scroll"
       ? { scrollTrigger: { trigger: anchor, start: REVEAL_START, once: true } }
       : {}),
