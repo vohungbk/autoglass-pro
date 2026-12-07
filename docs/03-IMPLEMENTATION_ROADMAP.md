@@ -1,12 +1,43 @@
 # AutoGlass Pro — Implementation Roadmap
 
 **Project:** AutoGlass Pro  
-**Document Version:** 1.1  
-**Status:** Updated (Phase 1B.4.1 documentation sync) — awaiting user review
+**Document Version:** 1.2  
+**Status:** Updated (status sync with the implemented website, December 2026)
+
+**Change note (v1.2):** Phase statuses are updated to match the implementation in the repository. Phase scope, objectives and deliverables are unchanged. Each status notes its evidence and any open item. No phase is added, renamed or reordered.
 
 **Change note (v1.1):** Synchronized with `08-SITEMAP_INFORMATION_ARCHITECTURE.md` v0.4. Phase 1 sub-phases are listed. A minimal Contact shell is added to Phase 4. Visible breadcrumbs move to Phases 7 and 8. Phase 12 now covers the noindex policy, sitemap and robots behavior, and breadcrumb structured data. No phase is added or reordered.
 
 ---
+
+## Project Progress Summary
+
+Status terms: **Completed** (implemented and in the repository), **In progress** (partly delivered), **Pending** (not started), **Deferred** (moved out of the current scope), **Blocked** (waiting for a decision). Evidence is the source code and the commit history of the repository.
+
+| Phase | Name | Status |
+| ----- | ---- | ------ |
+| 0A | Documentation & Project Planning | Completed |
+| 0B | Project Initialization & Code Structure | Completed |
+| 1 | Product Discovery & Design Direction | Completed, except the Wireframes deliverable (not verifiable, see Phase 1) |
+| 2 | Design System & UI Foundation | Completed |
+| 3 | Animation Infrastructure | Completed |
+| 4 | Global Layout & Navigation | Completed |
+| 5 | Homepage | Completed |
+| 6 | Reusable Marketing Components | Completed |
+| 7 | Service Pages | Completed |
+| 8 | Location Pages | Completed (local content is still Draft by design) |
+| 9 | Supporting Pages | Completed |
+| 10 | Forms & Business Functionality | Part A completed, except the honeypot field (not built). Part B deferred. |
+| 11 | Advanced Animation & Interaction Polish | Completed |
+| 12 | SEO & Content Optimization | Completed (site-wide `noindex` by policy) |
+| 13 | Performance & Responsive Optimization | Completed |
+| 14 | Final Review & Deployment | In progress |
+
+**Current state:** the website is implemented and deployed to Vercel at https://autoglass-pro.vercel.app/. Every public page is intentionally `noindex, follow`, so the site is not meant to appear in search results.
+
+**Next planned phase:** complete Phase 14 (full manual review, screenshots, portfolio description and project walkthrough).
+
+**Open decisions that remain:** open questions in `07-FUNCTIONAL_REQUIREMENTS.md` Section 18 and `08-SITEMAP_INFORMATION_ARCHITECTURE.md` Section 16 keep their recorded status. Location pages use Draft content until verified local information exists (`09-SERVICE_LOCATION_CONTENT_ARCHITECTURE.md`).
 
 ## Project Delivery Strategy
 
@@ -38,6 +69,10 @@ Claude Code must not automatically proceed to the next phase without user approv
 
 Documentation only. Do not initialize the application or create source-code structure in this sub-phase.
 
+### Status
+
+Completed. All five deliverables exist in `docs/`.
+
 ## Phase 0B — Project Initialization & Code Structure
 
 ### Objectives
@@ -63,7 +98,7 @@ Documentation only. Do not initialize the application or create source-code stru
 
 ### Status
 
-Implemented. Waiting for user review and approval. See `docs/05-PHASE_0_ACCEPTANCE.md` for details.
+Completed. The Next.js foundation is in place and later phases build on it. The minimal placeholder page and the Phase 0B README have since been replaced by the full website and a project README. See `docs/05-PHASE_0_ACCEPTANCE.md` for the original acceptance criteria.
 
 ## Phase 1 — Product Discovery & Design Direction
 
@@ -91,19 +126,24 @@ Implemented. Waiting for user review and approval. See `docs/05-PHASE_0_ACCEPTAN
 
 ### Status
 
-Phase 1 is in progress. It is not complete.
+Completed, except the Wireframes deliverable, which cannot be verified from the repository. Document approval states below are taken from each document's own header.
 
 | Sub-phase | Scope                             | Status                                  |
 | --------- | --------------------------------- | --------------------------------------- |
-| 1A        | Brand Direction Documentation     | Completed. Waiting for user review. Deliverable: `docs/06-BRAND_GUIDELINES.md`. |
+| 1A        | Brand Direction Documentation     | Completed. Brand direction v1.0 approved by the user. Deliverable: `docs/06-BRAND_GUIDELINES.md`. |
 | 1B.1      | PRD Review                        | Completed (review report). |
-| 1B.2      | PRD Refinement                    | Completed. Updated. Waiting for user review. Deliverable: `docs/01-PROJECT_BRIEF_PRD.md`. |
-| 1B.3      | Functional Requirements           | Draft. Not approved. Deliverable: `docs/07-FUNCTIONAL_REQUIREMENTS.md`. |
-| 1B.4      | Sitemap & Information Architecture | Draft (v0.4). Not approved as a whole. Deliverable: `docs/08-SITEMAP_INFORMATION_ARCHITECTURE.md`. |
-| 1B.4.1    | Documentation Sync                | Completed. PRD, FRD, Technical Spec, and Roadmap updated to match IA v0.4. Waiting for user review. |
-| 1B.5      | Service & Location Content Architecture | Not started. Starts only after the FRD is reviewed and approved (IA-20) and the user approves moving on. |
+| 1B.2      | PRD Refinement                    | Completed. Deliverable: `docs/01-PROJECT_BRIEF_PRD.md` (v1.2). |
+| 1B.3      | Functional Requirements           | Completed. Approved by the user as a whole (v0.4). Open questions in its Section 18 keep their own status. Deliverable: `docs/07-FUNCTIONAL_REQUIREMENTS.md`. |
+| 1B.4      | Sitemap & Information Architecture | Completed as a draft (v0.4). Decisions IA-01 to IA-20 are recorded. The document header still states it is not approved as a whole. Deliverable: `docs/08-SITEMAP_INFORMATION_ARCHITECTURE.md`. |
+| 1B.4.1    | Documentation Sync                | Completed. PRD, FRD, Technical Spec, and Roadmap updated to match IA v0.4. |
+| 1B.5      | Service & Location Content Architecture | Completed. Approved by the user as a whole (v0.1). Items marked Proposed or Needs Review stay unapproved. Deliverable: `docs/09-SERVICE_LOCATION_CONTENT_ARCHITECTURE.md`. |
+| 1B.6      | SEO & Content Strategy            | Completed. Approved by the user as a whole (v0.1). Deliverable: `docs/10-SEO_CONTENT_STRATEGY.md`. |
 
-The other Phase 1 objectives and deliverables (SEO Content Strategy, wireframes, initial Figma design direction, homepage section structure) are not started and have no sub-phase number yet.
+Other Phase 1 deliverables:
+
+- **Initial Figma design direction:** Completed. The design lives in the project's Figma file, outside this repository. The implemented homepage follows the approved Figma section order.
+- **Homepage section structure:** Completed. It is implemented in Phase 5.
+- **Wireframes:** Not verifiable from the repository. No wireframe file is stored here. The mobile menu decision that depended on this step (IA-23) was made by the user during Phase 4: a right-side modal drawer.
 
 ## Phase 2 — Design System & UI Foundation
 
@@ -125,6 +165,10 @@ The other Phase 1 objectives and deliverables (SEO Content Strategy, wireframes,
 - Container and layout utilities.
 - Responsive foundations.
 
+### Status
+
+Completed. Design tokens are in `src/app/globals.css`. UI components (button, card, input, select, textarea, choice controls, form field, accordion, icons) are in `src/components/ui/`. Layout utilities (container, section) are in `src/components/layout/`.
+
 ## Phase 3 — Animation Infrastructure
 
 ### Objectives
@@ -141,6 +185,10 @@ The other Phase 1 objectives and deliverables (SEO Content Strategy, wireframes,
 - Animation infrastructure.
 - Reusable animation components.
 - Verified cleanup behavior.
+
+### Status
+
+Completed. GSAP with ScrollTrigger, the reduced-motion aware `useMotion` hook, `Reveal`, `StaggerContainer`, and `docs/ANIMATION_GUIDELINES.md`. The infrastructure was extended in Phase 11 and in the later visual rework.
 
 ## Phase 4 — Global Layout & Navigation
 
@@ -164,6 +212,10 @@ The other Phase 1 objectives and deliverables (SEO Content Strategy, wireframes,
 - Global layout.
 - Minimal Contact page shell.
 
+### Status
+
+Completed. Sticky header, desktop dropdowns (link plus separate toggle), right-side modal mobile drawer (IA-23, decided by the user in this phase), footer, skip link, and the Contact shell. The Contact shell was later replaced by the complete Contact page (Phase 9) and the quote form (Phase 10). The text wordmark was later replaced by the approved Modern Sunrise logo from Figma.
+
 ## Phase 5 — Homepage
 
 ### Objectives
@@ -179,6 +231,10 @@ The other Phase 1 objectives and deliverables (SEO Content Strategy, wireframes,
 - Complete homepage.
 - Responsive layouts.
 - Homepage animations.
+
+### Status
+
+Completed. Sections follow the approved Figma order. Placeholder imagery used at first (OQ-20) was later replaced by licensed photos listed in `docs/IMAGE_CREDITS.md`.
 
 ## Phase 6 — Reusable Marketing Components
 
@@ -199,6 +255,10 @@ The other Phase 1 objectives and deliverables (SEO Content Strategy, wireframes,
 - Image/text sections.
 - Related-content sections.
 
+### Status
+
+Completed. The sections are in `src/components/sections/`.
+
 ## Phase 7 — Service Pages
 
 ### Objectives
@@ -216,6 +276,10 @@ The other Phase 1 objectives and deliverables (SEO Content Strategy, wireframes,
 - Service detail template.
 - All approved service pages.
 - Visible breadcrumbs on service detail pages.
+
+### Status
+
+Completed. Services overview and 11 service detail pages from one template, with page metadata, visible breadcrumbs, and related-service links from the approved mapping.
 
 ## Phase 8 — Location Pages
 
@@ -235,6 +299,10 @@ The other Phase 1 objectives and deliverables (SEO Content Strategy, wireframes,
 - All approved location pages.
 - Visible breadcrumbs on location detail pages.
 
+### Status
+
+Completed. Service Areas overview and 8 location pages from one template, with page metadata and visible breadcrumbs. All eight locations are Draft with source Missing, so no local facts are stated. The "unique local content" objective stays open until verified local information exists. Every location page links to `/services` (OQ-07 Option B). No nearby-location links.
+
 ## Phase 9 — Supporting Pages
 
 ### Objectives
@@ -252,6 +320,10 @@ The other Phase 1 objectives and deliverables (SEO Content Strategy, wireframes,
 - Terms & Conditions.
 - HTML Sitemap (`/sitemap`, linking to the other 27 URL routes; separate from `/sitemap.xml`).
 - Custom 404 page.
+
+### Status
+
+Completed. All seven deliverables are implemented. Privacy Policy and Terms & Conditions are draft demonstration text. They are not legal advice and have not been legally reviewed.
 
 ## Phase 10 — Forms & Business Functionality
 
@@ -278,6 +350,11 @@ Deliverables:
 - It starts only after separate user approval, and only if the project scope changes.
 - If approved, the PRD, Privacy Policy, and success messaging must be updated first.
 
+### Status
+
+- **Part A:** Completed, except the honeypot field. The demo quote form is on `/contact` with default, validation error, loading, success and submission error states. One validation module is shared by the client and the `/api/quote` Route Handler. The handler only validates and responds. Nothing is stored, logged, emailed or forwarded. The honeypot field (Should Have, OQ-13) is not built.
+- **Part B:** Deferred. Out of the MVP scope. Not started.
+
 ## Phase 11 — Advanced Animation & Interaction Polish
 
 ### Objectives
@@ -294,6 +371,10 @@ Deliverables:
 - Interaction polish.
 - Reduced-motion handling.
 - Performance-conscious animation behavior.
+
+### Status
+
+Completed. CSS hero entrance, refined scroll reveals and staggers, and motion-safe hover feedback. A later visual rework added further motion (scroll-linked process line, sticky showcase, ticker, decorative rings, pointer effects). All motion respects reduced motion. See `docs/ANIMATION_GUIDELINES.md`.
 
 ## Phase 12 — SEO & Content Optimization
 
@@ -318,6 +399,10 @@ Deliverables:
 - Breadcrumb structured data (visible breadcrumbs are built in Phases 7 and 8).
 - SEO content improvements.
 
+### Status
+
+Completed. Central SEO helpers build page metadata, absolute self-referencing canonical URLs and the robots directive. One site-level switch applies `noindex, follow` to all 28 URL routes (IA-22). `robots.txt` allows crawling and references `/sitemap.xml`. The XML sitemap is valid and lists no URL while every page is `noindex`. The form handler sends `X-Robots-Tag: noindex`. Structured data: `WebSite`, `WebPage`, `CollectionPage`, `BreadcrumbList`, `FAQPage`. The site is intentionally not indexable. It is not prepared for search engine indexing.
+
 ## Phase 13 — Performance & Responsive Optimization
 
 ### Objectives
@@ -336,6 +421,10 @@ Deliverables:
 - Performance improvements.
 - Accessibility improvements.
 
+### Status
+
+Completed (confirmed by the user). Evidence in the code: AVIF and WebP image formats, responsive `sizes` on photos, a preloaded hero photo at higher quality, an eagerly loaded header logo, statically generated service and location pages, and self-hosted fonts through `next/font`. The responsive and accessibility review itself is not documented in the repository.
+
 ## Phase 14 — Final Review & Deployment
 
 ### Objectives
@@ -353,6 +442,19 @@ Deliverables:
 - Screenshots.
 - Portfolio description.
 - Project walkthrough.
+
+### Status
+
+In progress.
+
+| Deliverable | Status |
+| ----------- | ------ |
+| Production deployment | Completed. Live on Vercel at https://autoglass-pro.vercel.app/. |
+| Updated README | Completed. |
+| Full manual review | Pending. Not documented in the repository. |
+| Screenshots | Pending. No screenshots in the repository. |
+| Portfolio description | Pending. |
+| Project walkthrough | Pending. |
 
 ## Phase Completion Rules
 

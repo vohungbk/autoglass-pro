@@ -1,113 +1,123 @@
 # AutoGlass Pro — Animation Guidelines
 
-Status: Roadmap Phase 11 (animation polish). Built in Phase 3, used from Phase 4, refined in Phase 11.
+Status: Current. Describes the motion implemented in the repository. Built in Phase 3, used from Phase 4, refined in Phase 11, and extended in the later visual rework.
 
-Sources: `02-TECHNICAL_SPEC.md` (section 9), `04-CLAUDE.md` (section 5), `06-BRAND_GUIDELINES.md` (sections 14, 16, 17), and the Phase 2 tokens in `src/app/globals.css`.
+Sources: `02-TECHNICAL_SPEC.md` (section 9), `04-CLAUDE.md` (section 5), `06-BRAND_GUIDELINES.md` (sections 14, 16, 17), the tokens in `src/app/globals.css`, and the animation code listed in Section 3.
 
 ## 1. Principles and visual character
 
-- Motion is subtle and purposeful (Brand Guidelines, principle 8).
-- Motion helps the user. It never decorates.
-- The character is calm and precise, like a professional automotive service brand.
-- No heavy, long, bouncy or looping animation.
-- Content must be readable and usable without any animation.
-- Phase 3 builds the tools. Phase 4 and later decide where to use them. Phase 11 refines them.
+- Motion is purposeful and calm, like a professional automotive service brand (Brand Guidelines, principle 8).
+- Content must be readable and usable without any animation. Server HTML is complete and visible.
+- Every animation, including decorative motion, is off under `prefers-reduced-motion: reduce`.
+- No bouncy, elastic or spinning-fast motion. Decorative loops are slow and stay in the background.
+- Decorative layers are hidden from assistive technology and never receive pointer events.
 
-## 2. Approved tokens
+## 2. Tokens
 
-Only these tokens are approved. They live in `src/app/globals.css`.
+All tokens live in `src/app/globals.css`.
 
 | Token | Value | Use |
 | ----- | ----- | --- |
 | `--motion-feedback` | 120 ms | Hover, press and state changes (color, border, shadow). |
 | `--motion-movement` | 180 ms | Elements that appear or move. |
-| `--ease-standard` | `cubic-bezier(0, 0, 0.58, 1)` | Every animation. |
+| `--motion-emphasis` | 400 ms | Interactive transitions that should read clearly: image zoom on hover, card accents, accordion and menu panels. |
+| `--motion-reveal` | 900 ms | Content that enters on scroll. |
+| `--motion-entrance` | 1000 ms | Hero entrance on page load. |
+| `--ease-standard` | `cubic-bezier(0, 0, 0.58, 1)` | Feedback and movement. |
+| `--ease-entrance` | `cubic-bezier(0.16, 1, 0.3, 1)` | Reveals, entrances and emphasis transitions. |
 
-Both durations become `0ms` under `prefers-reduced-motion: reduce`.
+`--motion-feedback` and `--motion-movement` are the Phase 2 tokens. `--motion-emphasis`, `--motion-reveal`, `--motion-entrance` and `--ease-entrance` were added in the visual rework.
+
+All five durations become `0ms` under `prefers-reduced-motion: reduce`.
 
 Rules:
 
-- Do not hard-code durations or easings in components. Read the tokens.
-- CSS code uses the tokens directly (for example the `transition-feedback` utility).
-- GSAP code gets the tokens from `useMotion` as `tokens.feedback`, `tokens.movement` (seconds) and `tokens.ease`.
-- `tokens.ease` is a GSAP ease named `ag-standard`. It is built from the same bezier values as `--ease-standard`. If the CSS token changes, update `EASE_STANDARD_BEZIER` in `src/lib/animation/gsap.ts`.
-- New tokens need approval and a Phase 2 token update first.
+- Read durations and easings from the tokens. CSS uses them directly (`transition-feedback`, `transition-emphasis`, `duration-(--motion-reveal)`, `ease-entrance`).
+- GSAP code gets them from `useMotion` as `tokens.feedback`, `tokens.movement`, `tokens.reveal` (seconds), `tokens.ease` and `tokens.entranceEase`.
+- `tokens.ease` and `tokens.entranceEase` are GSAP eases named `ag-standard` and `ag-entrance`. They use the same bezier values as the CSS tokens. If a CSS easing changes, update `EASE_STANDARD_BEZIER` or `EASE_ENTRANCE_BEZIER` in `src/lib/animation/gsap.ts`.
 
-Phase 11 keeps the two approved durations and the easing unchanged.
+Infrastructure values that are not tokens (in `src/lib/animation/reveal.ts` and `globals.css`):
 
-Values in the infrastructure that are not approved tokens (provisional until design confirms them):
+| Value | Setting |
+| ----- | ------- |
+| Reveal travel | 40 px upward (`REVEAL_DISTANCE`). `distance={0}` gives a fade only. |
+| Reveal start | Element top reaches 88% of the viewport height (`REVEAL_START`). |
+| Stagger step | 100 ms. |
+| Stagger spread | First to last item never spans more than 600 ms. Long lists get a shorter step. |
+| Hero entrance | 28 px travel. Each `--hero-order` step waits 90 ms. |
 
-- Reveal distance defaults to 16 px of upward travel (`REVEAL_DISTANCE`). Pass `distance={0}` for a fade only.
-- Stagger step defaults to half of `--motion-feedback` (60 ms).
-- The first to the last staggered item never spans more than 3 × `--motion-feedback` (360 ms). Long lists get a shorter step.
-- Scroll reveals start when the element top reaches 85% of the viewport height (`REVEAL_START`).
-- A scroll reveal whose element is already at or above that point when the page loads does not run. The content stays as the server painted it, with no flicker.
-- The hero entrance travels 12 px. Each step waits half of `--motion-feedback` (60 ms).
+Known exceptions to the token rule (hard-coded values in the current code):
+
+- `MediaReveal` uses a 1.3 s duration and the GSAP `expo.out` ease.
+- `ProcessTimeline` staggers its steps by 120 ms and moves them 32 px.
+- The hero photo utilities (`hero-pop`, `hero-media-settle`, `hero-fade`), the service card photo zoom (1200 ms) and the decorative loops use fixed CSS durations.
 
 ## 3. Where the code lives
 
 | Path | Purpose |
 | ---- | ------- |
-| `src/lib/animation/gsap.ts` | Registers GSAP, ScrollTrigger and the project ease once. Browser only. |
+| `src/lib/animation/gsap.ts` | Registers GSAP, ScrollTrigger, CustomEase and the two project eases once. Browser only. |
 | `src/lib/animation/tokens.ts` | Reads the motion tokens from CSS. |
-| `src/lib/animation/reveal.ts` | `reveal()` and `defaultStagger()` helpers. |
+| `src/lib/animation/reveal.ts` | `reveal()`, `alreadyRevealed()`, `defaultStagger()`, `REVEAL_START`, `REVEAL_DISTANCE`. |
 | `src/hooks/use-motion.ts` | `useMotion`: scoped, reduced-motion-aware GSAP hook. |
 | `src/hooks/use-reduced-motion.ts` | `useReducedMotion`: the preference as React state. |
-| `src/components/animations/reveal.tsx` | `Reveal`: fade in once. |
-| `src/components/animations/stagger-container.tsx` | `StaggerContainer`: reveal direct children one by one. |
-| `src/app/globals.css` | `transition-feedback`, and the hero entrance utilities `hero-rise` and `hero-settle`. |
+| `src/components/animations/reveal.tsx` | `Reveal`: fades and lifts a block in once. |
+| `src/components/animations/stagger-container.tsx` | `StaggerContainer`: reveals direct children one by one. Optional `highlight` marks one active child. |
+| `src/components/animations/media-reveal.tsx` | `MediaReveal`: opens a photo from the bottom while the image settles from a zoom. |
+| `src/components/animations/parallax.tsx` | `Parallax`: scroll-linked vertical shift for decorative layers and photos. |
+| `src/components/decor/orbit-rings.tsx` | `OrbitRings` (turning rings with dots) and `FloatingDots`. |
+| `src/components/decor/wire-rings.tsx` | `WireRings`, `TickRing` (turning rings) and `StripedCircle` (static). |
+| `src/components/decor/pointer-parallax.tsx` | `PointerParallax`: layers shift with the pointer. |
+| `src/components/decor/pointer-glow.tsx` | `PointerGlow`: a soft light that follows the pointer. |
+| `src/components/layout/sticky-header.tsx` | Header shadow on scroll and the scroll progress bar. |
+| `src/components/home/service-ticker.tsx` | `ServiceTicker`: looping ribbon of service names. |
+| `src/components/home/service-area-radar.tsx` | `ServiceAreaRadar`: radar sweep and pulsing location nodes. |
+| `src/components/services/sticky-showcase.tsx` | `StickyShowcase`: sticky photo panel that follows the active content block. |
+| `src/components/sections/process-timeline.tsx` | `ProcessTimeline`: scroll-drawn process line. |
+| `src/components/ui/button.tsx` | Button fill wipe and magnetic hover. |
+| `src/components/ui/arrow-nudge.tsx` | `ArrowNudge`: arrow that moves on hover. |
+| `src/app/globals.css` | Tokens, keyframes and motion utilities (Section 8). |
 
-Other components from the technical spec (RevealText, RevealImage, ParallaxImage, SplitText, ScrollProgress) are not built yet. Add them only when a phase needs them.
+Components named in the technical spec but not built: RevealText, RevealImage, ParallaxImage, SplitText, and a standalone ScrollProgress component. The scroll progress bar is part of the sticky header instead.
 
 ## 4. GSAP and ScrollTrigger conventions
 
-- Use GSAP only for animation that CSS cannot do well: scroll-triggered, sequenced or staggered motion.
-- Use plain CSS transitions for hover, focus and press feedback (`transition-feedback`). It covers color, background, border, shadow, `translate` and `rotate`.
-- Add hover movement only with `motion-safe:` classes (for example `motion-safe:hover:-translate-y-0.5`), so reduced motion keeps elements in place.
-- Disclosure panels (dropdown, drawer groups, accordion answers) fade in with CSS `starting:` styles when they open. Closing is instant. Their height is not animated.
-- Do not mix GSAP and Motion for React on the same interaction (Technical Spec, section 1).
-- Import GSAP only from `@/lib/animation/gsap`. Never `import gsap from "gsap"` in a component. This keeps plugin registration in one place.
-- Register plugins once. `useMotion` calls `registerGsap()` for you.
-- Animate `opacity` and `transform` (`x`, `y`, `scale`). Do not animate `width`, `height`, `top` or `left`.
-- Use ScrollTrigger only for reveals tied to scroll position. Prefer `once: true`.
-- Always create ScrollTriggers inside `useMotion`. Never create them at module level or in render.
+- Use GSAP for scroll-triggered, scroll-linked, sequenced or staggered motion. Use CSS for hover, focus, press and on-load entrances.
+- Import GSAP only from `@/lib/animation/gsap`. Never `import gsap from "gsap"` in a component.
+- Create tweens and ScrollTriggers only inside a `useMotion` setup. Never at module level or in render.
 - Use selector strings or refs inside the scope. Do not query the whole document.
-- Do not set styles on React-owned elements with `element.style`. Let GSAP set and clear them.
-- Do not add Lenis or smooth scrolling. It needs a design decision first.
+- Animate `opacity`, `transform`, `clip-path`, and SVG stroke values. Do not animate `width`, `height`, `top` or `left`.
+- One-time reveals use `once: true`. Scroll-linked effects use `scrub` (`Parallax`, `ProcessTimeline`).
+- Do not add Lenis or smooth scrolling. No smooth scrolling is used.
+- Do not add a second animation library.
 
 ## 5. Reduced motion
 
 Requirements:
 
-- When `prefers-reduced-motion: reduce` is on, there is no non-essential movement and no scroll-triggered animation.
+- When `prefers-reduced-motion: reduce` is on, there is no movement, no scroll-triggered animation and no decorative loop.
 - Content is shown in its final state. Nothing stays hidden or half-hidden.
-- The preference can change while the page is open. Animation must follow it without a reload.
+- The preference can change while the page is open. GSAP animation follows it without a reload.
 
 How it works:
 
-- `useMotion` runs your setup only inside `gsap.matchMedia` with `(prefers-reduced-motion: no-preference)`.
-- If the user turns reduced motion on, GSAP reverts every tween and ScrollTrigger from that setup and clears inline styles. Content returns to its final state.
-- If the user turns it off, the setup runs again.
-- `useReducedMotion()` returns the preference as a boolean for React rendering decisions. Use it only when you must render something different. Do not use it to drive GSAP.
+- `useMotion` runs its setup only inside `gsap.matchMedia` with `(prefers-reduced-motion: no-preference)`. When the preference turns on, GSAP reverts every tween and ScrollTrigger and clears inline styles.
+- Every CSS keyframe utility applies its animation only inside `@media (prefers-reduced-motion: no-preference)`. CSS transitions use the duration tokens, which are 0 under `reduce`. The radar pulses are hidden under `reduce`, and the radar sweep uses `motion-reduce:hidden`.
+- Pointer effects (`PointerParallax`, `PointerGlow`, magnetic hover) run only for `(pointer: fine) and (prefers-reduced-motion: no-preference)`.
+- `ProcessTimeline` shows the full line and every step as reached.
+- `StickyShowcase` keeps tracking the active block, because it carries content. Only its transitions are removed (the duration tokens are 0).
+- The scroll progress bar in the header follows the scroll position directly, with no easing. It is a position indicator, so it stays on.
+- `useReducedMotion()` returns the preference for React rendering decisions. Do not use it to drive GSAP.
 - The server renders as if motion is allowed. The first client render matches, so there is no hydration error.
-
-Rules:
-
-- Do not replace a removed movement with a different effect. Skip the animation.
-- Opacity-only fades are also skipped. Keep it simple: no preference means no animation.
-- Do not start any looping or autoplay motion. If a future phase needs one, it needs a pause control and a reduced-motion rule first.
 
 ## 6. React lifecycle and cleanup
 
-- Animation code runs in effects, never during render. Nothing in the setup may run on the server.
+- Animation code runs in effects, never during render.
 - Components that animate are Client Components (`"use client"`). Keep them small. Pages stay Server Components.
-- Use `useMotion(scopeRef, setup, deps)`. It scopes selectors, handles reduced motion and reverts on unmount.
-- Everything created inside the setup is cleaned up by GSAP: tweens, timelines and ScrollTriggers.
-- Anything GSAP does not own needs a cleanup function. Return it from the setup. Examples: `addEventListener`, `ResizeObserver`, timers.
+- `useMotion(scopeRef, setup, deps)` scopes selectors, handles reduced motion and reverts on unmount.
+- Anything GSAP does not own needs a cleanup function returned from the setup or the effect: event listeners, `IntersectionObserver`, `requestAnimationFrame`, timers, and `data-*` attributes set on children.
 - Do not store GSAP instances in module variables.
-- Pass real dependencies in `deps`. The setup re-runs and the old one is reverted first.
-- Do not create a ScrollTrigger in an event handler without killing it in the cleanup.
-- React Strict Mode runs effects twice in development. The setup must be safe to run, revert and run again.
+- React Strict Mode runs effects twice in development. Every setup must be safe to run, revert and run again.
 
 ## 7. Using the infrastructure
 
@@ -152,62 +162,73 @@ export function Example() {
 }
 ```
 
-## 8. Patterns in use (Phase 11)
+## 8. Patterns in use
 
-Hero entrance (`PageHero` and the Contact hero):
+### Page load
 
-- Pure CSS keyframes. They start with the first paint, so nothing waits for hydration and nothing depends on JavaScript.
-- `hero-settle` moves the H1 and the main actions up by 12 px. They are fully visible the whole time.
-- `hero-rise` fades in and moves the supporting text (eyebrow, description, tagline, phone).
-- The order is set with `[--hero-order:N]`. The last item starts 300 ms after the first.
-- Both utilities apply only under `prefers-reduced-motion: no-preference`.
+- **Hero entrance** (`PageHero`, Contact hero). Pure CSS that starts with the first paint. `hero-settle` moves the H1 and main actions up by 28 px while they stay visible. `hero-rise` fades and moves the supporting text. The order is set with `[--hero-order:N]`.
+- **Hero photo** (`PageHero`). The circular photo grows in (`hero-pop`), the image settles from a zoom (`hero-media-settle`), and the ring layers and grid fade in (`hero-fade`).
 
-Section reveals:
+### Scroll
 
-- A section with a heading and a list: the heading is wrapped in `Reveal`, and the list is a `StaggerContainer` (`as="ul"` or `as="ol"`). They are siblings, never nested.
-- Text-only sections, FAQ sections and image-and-text sections reveal as one block with `Reveal`.
-- `FeatureList` staggers its points only with `staggered`. It is off when a parent `Reveal` already animates it.
+- **Section reveals.** Headings, text, FAQ, CTA and image-and-text sections use `Reveal`. Lists and card grids use `StaggerContainer`. A heading `Reveal` and its list `StaggerContainer` are siblings, never nested. Content already in view on load is not animated.
+- **Active card highlight.** `StaggerContainer` with `highlight` marks the child nearest the middle of the viewport with `data-active="true"` (homepage quality cards and feature sections).
+- **Photo reveal.** `MediaReveal` opens photos in feature, image-and-text and homepage sections.
+- **Parallax.** `Parallax` shifts the hero photo by 24 px in total, tied to scroll. It is used only on that decorative photo, never on text.
+- **Process line.** `ProcessTimeline` draws a curved line across the steps on desktop and fills a vertical rail below desktop, tied to scroll. Steps light up as the line reaches them.
+- **Sticky showcase.** `StickyShowcase` (homepage and Services overview, desktop only) keeps a circular photo in view beside scrolling content. The block in the middle of the viewport becomes active and its photo fades in. Nothing is pinned. Below desktop it is a normal stacked list.
+- **Header.** The sticky header gets a stronger shadow and a blurred surface after the page scrolls. A thin progress bar along its top shows how far the page has been scrolled. The header never hides.
 
-Interaction feedback:
+### Pointer
 
-- Link cards lift by 2 px and darken their border on hover. Their arrow nudges in the link direction.
-- Service cards darken their border and add the card shadow while their link is hovered. The card itself is not a link, so it does not lift.
-- Chevrons turn with `transition-feedback`.
+- **Mouse parallax.** `PointerParallax` shifts the hero ring layers and photo by different depths as the pointer moves over the hero, then eases back.
+- **Pointer glow.** `PointerGlow` follows the pointer in the hero, CTA and Contact sections.
+- **Magnetic buttons.** Buttons and button links lean a few pixels toward the pointer. Disabled and loading buttons do not.
 
-Not used, by decision:
+### Interaction feedback (CSS)
 
-- No decorative motion. The only visual elements are image placeholders (OQ-20), and they are not animated.
-- No marquee, no sticky visual with an active list, no parallax and no smooth scrolling.
+- Buttons: a darker fill wipes in from the left on hover and keyboard focus.
+- Arrows in buttons and links nudge in the link direction (`ArrowNudge`).
+- Service cards lift, show a cyan bar along the top and slowly zoom their photo when their link is hovered or focused. Related-content link cards fill with navy from the bottom on hover. Hover movement and zoom use `motion-safe:` classes.
+- Chevrons turn. Dropdowns, mobile drawer groups and accordion answers open with `panel-open`. Closing is instant.
 
-## 9. Guidelines for future pages and components
+### Decorative loops
 
-- Decide first if the animation helps the user understand or notice something. If not, do not add it.
-- Animate a section once, on first view. Do not replay on every scroll.
-- Do not hide content that is above the fold and needed at once (page title, main CTA). Show it immediately. The hero entrance only moves them.
-- Do not hide content that is critical for SEO or for users without JavaScript. Server HTML stays complete and visible. Animation is an enhancement.
-- Use `defaultStagger` for lists. It shortens the step for long lists, so a group never takes more than 360 ms to start all its items.
+- **Rings.** `WireRings`, `TickRing` and `OrbitRings` turn slowly (80 s and 120 s per turn) behind the hero photo, the showcase photo, and the homepage, CTA and Contact sections.
+- **Service ticker.** `ServiceTicker` on the homepage loops service names in a tilted ribbon. It pauses on hover and is hidden from assistive technology.
+- **Radar.** `ServiceAreaRadar` on the homepage turns a sweep and pulses one node per location.
+
+### Defined but not used
+
+- `FloatingDots` in `orbit-rings.tsx` (uses `dot-float`).
+- The `hero-media-open` CSS utility.
+
+## 9. Guidelines for future work
+
+- Decide first if the animation helps the user understand or notice something, or supports the approved visual design. If not, do not add it.
+- Reuse the components in Section 3 before writing new animation code.
+- Animate a section once, on first view. Scroll-linked effects are for decorative layers and progress indicators only.
+- Do not hide content that is above the fold and needed at once (page title, main CTA). The hero entrance only moves them.
 - Never block interaction while something animates.
-- Do not cause layout shift. Animate transforms and opacity so the space is already reserved.
-- Header, footer and navigation motion, page transitions and page-specific effects belong to their own phases and follow this document.
-- Check mobile behavior. Heavy scroll effects are not allowed on small devices.
+- Do not cause layout shift. Animate transforms, opacity and clip paths so the space is already reserved.
+- New looping motion must be decorative, slow, hidden from assistive technology, and off under reduced motion. Existing ring and radar loops have no pause control. Only the ticker pauses, on hover.
+- Check mobile behavior. Pointer effects are off for touch input. The sticky showcase is desktop only.
 
 ## 10. Appropriate and inappropriate use
 
 Appropriate:
 
-- A section fades in once as it enters the viewport, using `--motion-movement` and `--ease-standard`.
+- A section fades in once as it enters the viewport, using the reveal token and entrance easing.
 - Cards in a grid appear one after another with a short stagger.
-- A button changes color in `--motion-feedback` (CSS transition).
+- A button changes color with `transition-feedback`.
 - With reduced motion on, all of the above show instantly in the final state.
 
 Inappropriate:
 
-- Hard-coded values such as `duration: 0.6` or `ease: "elastic.out"`.
-- Bounce, spin, large scale or long travel distances.
+- Bounce, elastic or fast spin, large scale changes or long travel distances.
 - Parallax or scroll-linked movement on text content.
 - Hiding the hero title or main CTA on load so the user waits to read it.
 - Nesting a `Reveal` or `StaggerContainer` inside another one.
-- Looping or autoplay animation without a pause control.
 - Creating a ScrollTrigger in render, or without cleanup.
 - Reading `window` or `matchMedia` during server render.
 - Using `useReducedMotion` to decide GSAP behavior instead of `useMotion`.
@@ -215,10 +236,10 @@ Inappropriate:
 
 ## 11. Checklist before adding an animation
 
-1. Does it help the user? If not, remove it.
-2. Does it use only approved tokens?
-3. Does it use `useMotion`, `Reveal` or `StaggerContainer`?
+1. Does it help the user or support the approved design? If not, remove it.
+2. Does it use the motion tokens?
+3. Does it use `useMotion` or an existing animation component?
 4. Does reduced motion show the final state with no animation?
 5. Does it clean up on unmount and on preference change?
 6. Does it avoid layout shift and keep the server HTML complete?
-7. Does it work on mobile?
+7. Does it work on mobile and with touch input?

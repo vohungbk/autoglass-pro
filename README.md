@@ -2,149 +2,139 @@
 
 **Clear Vision. Complete Confidence.**
 
-AutoGlass Pro is a premium marketing website for a fictional automotive glass service company, built as a developer portfolio project.
+Professional Automotive Glass Services — a multi-page marketing website for a fictional automotive glass brand, built as a portfolio project with Next.js, TypeScript and Tailwind CSS.
 
-**[Live Demo](https://autoglass-pro.vercel.app/)** · [GitHub Repository](https://github.com/vohungbk/autoglass-pro)
+**[Live Demo](https://autoglass-pro.vercel.app/)** · [Repository](https://github.com/vohungbk/autoglass-pro)
 
-> **Portfolio project, not a real business.** AutoGlass Pro is an original, fictional brand. It does not offer services, accept customers, or process requests. All contact details are placeholders, and the quote form is a demonstration only.
+> **Fictional portfolio demonstration.** AutoGlass Pro is an original brand created for this project. It is not a real automotive glass business, and it does not offer services or accept customers.
 
-## Project Overview
+## Overview
 
-AutoGlass Pro is a complete website concept for "Professional Automotive Glass Services" in the Phoenix Metro area. It was built to demonstrate:
+AutoGlass Pro shows how a premium service business website can be built end to end:
 
-- Modern marketing website development
-- Responsive frontend engineering
-- Reusable component architecture
-- Dynamic service and location page templates
-- Accessible navigation and interactions
-- Animation implementation
-- SEO infrastructure
-- Performance optimization
-
-The site has 28 public pages, a shared design system, a demonstration quote form, and a full SEO setup. It is a finished portfolio website, not a production business platform.
+- A premium automotive glass service website with an original visual design and motion.
+- A responsive multi-page architecture with 28 public routes.
+- Reusable page templates that render services and locations from typed content data.
+- A service and location information architecture with directory pages, detail pages and cross-links.
+- An interactive quote form with client-side and server-side validation.
+- SEO and performance work: metadata, canonical URLs, structured data, image optimization and static generation.
 
 ## Features
 
-### Website experience
+### Website experience and navigation
 
-- Responsive homepage with reusable marketing sections
-- Sticky global header with desktop dropdown navigation
-- Mobile navigation drawer
-- Shared header, footer, and global layout
-- Breadcrumb navigation on service and location detail pages
-- GSAP-powered animation and interaction polish (reveals, parallax, staggered content)
-- Reduced-motion support: animations respect the user's `prefers-reduced-motion` setting
+- Responsive layouts for mobile, tablet and desktop.
+- Sticky header with a scroll progress bar. The header never hides.
+- Desktop navigation with Services and Service Areas dropdowns.
+- Mobile and tablet navigation in a right-side drawer with focus handling, Esc to close and scroll lock.
+- Shared footer with service, location and legal links and the demo contact details.
+- Skip link and visible breadcrumbs on service and location detail pages.
 
-### Service directory
+### Homepage and shared sections
 
-- Services overview page
-- 11 service detail pages built from one reusable template
-- Related-service links based on approved content relationships
+- Homepage with a hero, service ticker, service categories, featured services, value cards, service process, a service areas section with a radar-style diagram, an insurance teaser, FAQ and a final call to action.
+- Reusable sections used across pages: page hero, service cards, feature and image-and-text sections, process timeline, FAQ accordion, related content and call to action.
+
+### Services
+
+- Services overview page.
+- 11 service detail pages built from one template.
+- Related-service links based on approved content relationships.
 
 ### Service areas
 
-- Service area overview page
-- 8 location detail pages built from one reusable template
-- Clearly qualified availability notes: the site never confirms real service availability
+- Service Areas overview page.
+- 8 location pages built from one template.
+- Every location page states that availability is not confirmed.
 
 ### Supporting pages
 
-- About
-- Insurance information
-- Contact
-- Privacy Policy
-- Terms & Conditions
-- HTML sitemap
-- Custom 404 page
+- About, Insurance, Contact, Privacy Policy, Terms & Conditions and an HTML sitemap.
+- Custom 404 page with links back to Home, Services and Contact.
 
 ### Quote form (demonstration only)
 
-- Quote request form on the Contact page
-- The same validation rules run in the browser and on the server
-- Conditional fields (for example, a City or ZIP field when the location is not listed)
-- Inline validation feedback with focus moved to the first invalid field
-- Loading, success, and error states
-- Duplicate-submission prevention while a request is in progress
+- Quote request form on the Contact page.
+- One set of validation rules shared by the browser and the server.
+- Conditional fields: a City or ZIP field appears for an unlisted location, and a Preferred Contact Method appears only when both email and phone are valid.
+- Inline errors with focus on the first invalid field.
+- Default, loading, success and error states, with duplicate submissions blocked while a request is in progress.
 
-Submitted information is **not stored, logged, emailed, or forwarded** to anyone. The server only validates the request and returns a response. The form does not generate real leads.
+The form validates input only. Submissions are **not stored, logged, emailed or forwarded**, and no leads are generated.
+
+### Animation and interaction
+
+- GSAP with ScrollTrigger for scroll reveals, staggered lists, photo reveals, a scroll-drawn process line and a sticky photo showcase.
+- CSS hero entrance that starts with the first paint.
+- Decorative motion: slowly turning rings, a looping service ticker and a radar sweep.
+- Pointer effects on desktop: mouse parallax, a soft pointer glow and magnetic buttons.
+- Every animation is turned off when the user prefers reduced motion.
 
 ### SEO and performance
 
-- Page-specific titles and descriptions
-- Absolute, self-referencing canonical URLs
-- Open Graph metadata
-- Structured data (JSON-LD) for approved page types
-- `robots.txt` and XML sitemap
-- Site-wide `noindex` policy (see [SEO Policy](#seo-policy))
-- Next.js image optimization (AVIF and WebP)
-- Fonts self-hosted through `next/font` (no requests to external font servers at runtime)
-- Statically generated service and location pages
+- Unique title and description on every page, with absolute canonical URLs and Open Graph data.
+- JSON-LD structured data, `robots.txt` and an XML sitemap (see [SEO Policy](#seo-policy)).
+- Next.js image optimization with AVIF and WebP, responsive sizes and a preloaded hero photo.
+- Fonts self-hosted through `next/font`.
+- Statically generated service and location pages.
 
-## Pages and Routes
+## Routes
 
-The site has 28 public URL routes.
+The site has 28 public routes. Unknown URLs, including unknown service or location slugs, show the custom 404 page, which is not a separate route.
 
-| Group | Routes |
-| --- | --- |
-| Main pages | `/`, `/services`, `/service-areas`, `/insurance`, `/about`, `/contact` |
-| Legal and utility | `/privacy-policy`, `/terms`, `/sitemap` |
+| Page | Route | Description |
+| --- | --- | --- |
+| Home | `/` | Brand introduction and overview of services, process and service areas |
+| Services | `/services` | Directory of all 11 services |
+| Service detail | `/services/[slug]` | One page per service (11 pages, listed below) |
+| Service Areas | `/service-areas` | Directory of the 8 Phoenix Metro locations |
+| Location detail | `/service-areas/[slug]` | One page per location (8 pages, listed below) |
+| Insurance | `/insurance` | General information about auto glass and insurance |
+| About | `/about` | The AutoGlass Pro brand and service approach |
+| Contact | `/contact` | Demo contact details and the quote form |
+| Privacy Policy | `/privacy-policy` | Demonstration privacy text |
+| Terms & Conditions | `/terms` | Demonstration terms |
+| HTML Sitemap | `/sitemap` | Links to every other page |
 
-**Service pages** (`/services/[slug]`)
+**Service slugs:** `windshield-repair`, `windshield-replacement`, `auto-glass-repair`, `auto-glass-replacement`, `car-window-replacement`, `window-regulator-repair`, `rear-glass-replacement`, `side-window-replacement`, `adas-calibration`, `tesla-windshield-repair-replacement`, `rv-windshield-repair-replacement`.
 
-| Route | Route |
-| --- | --- |
-| `/services/windshield-repair` | `/services/rear-glass-replacement` |
-| `/services/windshield-replacement` | `/services/side-window-replacement` |
-| `/services/auto-glass-repair` | `/services/adas-calibration` |
-| `/services/auto-glass-replacement` | `/services/tesla-windshield-repair-replacement` |
-| `/services/car-window-replacement` | `/services/rv-windshield-repair-replacement` |
-| `/services/window-regulator-repair` | |
-
-**Location pages** (`/service-areas/[slug]`)
-
-| Route | Route |
-| --- | --- |
-| `/service-areas/phoenix` | `/service-areas/tempe` |
-| `/service-areas/scottsdale` | `/service-areas/mesa` |
-| `/service-areas/glendale` | `/service-areas/chandler` |
-| `/service-areas/peoria` | `/service-areas/gilbert` |
-
-Any unknown URL, including an unknown service or location slug, shows the custom 404 page. The 404 page is not a separate public route.
+**Location slugs:** `phoenix`, `scottsdale`, `glendale`, `peoria`, `tempe`, `mesa`, `chandler`, `gilbert`.
 
 ## Technology Stack
 
-| Area | Technology |
-| --- | --- |
-| Framework | Next.js 16 (App Router) |
-| UI library | React 19 |
-| Language | TypeScript (strict mode) |
-| Styling | Tailwind CSS 4 (CSS-first, via `@tailwindcss/postcss`) |
-| Animation | GSAP |
-| Linting | ESLint 9 (`eslint-config-next`) |
-| Package manager | pnpm |
-| Hosting | Vercel |
+| Area | Technology | Version |
+| --- | --- | --- |
+| Framework | Next.js (App Router) | 16.5 |
+| UI library | React | 19.3 |
+| Language | TypeScript (strict mode) | 5.9 |
+| Styling | Tailwind CSS (CSS-first, via `@tailwindcss/postcss`) | 4.3 |
+| Animation | GSAP with ScrollTrigger and CustomEase | 3.15 |
+| Linting | ESLint with `eslint-config-next` | 9.39 |
+| Package manager | pnpm | 10 |
+| Hosting | Vercel | — |
 
-There is no separate backend, database, authentication, or CMS. All content lives in typed TypeScript modules in the repository.
+There is no separate backend, database, authentication or CMS. All content lives in typed TypeScript modules in the repository.
 
 ## Architecture
 
-- **Next.js App Router.** Each route is a folder under `src/app`.
-- **Server Components by default.** Client Components are used only where interaction needs them: navigation menus, the quote form, accordions, and animations.
-- **Components organized by responsibility.** UI primitives, layout, navigation, reusable sections, and page-specific components live in separate folders.
-- **Data-driven templates.** One template renders all 11 service pages and one renders all 8 location pages. Routes come from the content data through `generateStaticParams`, and unknown slugs return a 404.
-- **Shared content and navigation configuration.** Page copy, services, locations, and menus are defined once in `src/content` and reused across pages, menus, the footer, and the HTML sitemap.
-- **Centralized SEO helpers.** One module builds metadata, canonical URLs, the robots directive, and structured data for every page.
-- **Route Handler for the quote form.** `POST /api/quote` validates the request with the same rules as the client form.
-- **Animation utilities.** A shared GSAP setup, motion tokens, reduced-motion hooks, and reusable animation components.
+- **Next.js App Router.** Each route is a folder in `src/app`. The quote form endpoint is a Route Handler at `src/app/api/quote/route.ts`.
+- **Server Components by default.** Client Components are used only for interaction: navigation menus, the quote form, the accordion, the sticky header and animation components.
+- **Content-driven templates.** One template renders all service pages and one renders all location pages. `generateStaticParams` builds them from the content data, and unknown slugs return a 404.
+- **Shared content.** Page copy, services, locations and navigation are defined once in `src/content` and reused by pages, menus, the footer and the HTML sitemap.
+- **Shared validation.** The quote form and the Route Handler call the same validation module, so the rules cannot drift.
+- **Central SEO helpers.** One module builds metadata, canonical URLs, the robots directive and structured data for every page.
+- **Animation infrastructure.** A shared GSAP setup, motion tokens, a reduced-motion aware `useMotion` hook and reusable animation components. See [Animation Guidelines](docs/ANIMATION_GUIDELINES.md).
 
 ```text
 src/
 ├── app/                # Routes, layout, 404, robots.ts, sitemap.ts, api/quote
 ├── components/
-│   ├── animations/     # Reusable GSAP animation components
+│   ├── animations/     # Reveal, stagger, media reveal and parallax components
+│   ├── decor/          # Decorative rings and pointer effects
 │   ├── layout/         # Header, footer, container, site layout
 │   ├── navigation/     # Desktop menu, mobile drawer, breadcrumb
-│   ├── sections/       # Reusable marketing sections (hero, FAQ, CTA, ...)
+│   ├── sections/       # Reusable marketing sections
+│   ├── home/           # Homepage sections, ticker and radar diagram
 │   ├── services/       # Service overview and detail templates
 │   ├── locations/      # Location overview and detail templates
 │   ├── forms/          # Quote form
@@ -155,16 +145,17 @@ src/
 └── lib/                # SEO helpers, form validation, animation setup
 public/
 └── images/             # Brand logos and photos
-docs/                   # Project documentation
 ```
 
-## Demo Limitations and Transparency
+## Demo Limitations
 
-- AutoGlass Pro is a fictional portfolio demonstration, not a real business.
-- The phone number and email address shown on the site are placeholders.
-- The Phoenix Metro locations are part of the website concept. They do not confirm actual service availability.
-- The quote form is demonstration-only. Submissions are not stored, logged, emailed, or forwarded.
-- The site does not represent real insurance partnerships, credentials, reviews, ratings, warranties, or other business claims.
+- AutoGlass Pro is a fictional portfolio project, not a real operating business.
+- The phone number and email address are placeholders.
+- The Phoenix Metro locations are part of the concept. Service availability is not verified.
+- Quote submissions are validated and then discarded. They are not stored or sent anywhere.
+- There are no customer accounts, appointments, payments or other business operations.
+- No real insurance partnerships, credentials, reviews, ratings or warranties are represented.
+- Privacy Policy and Terms & Conditions are demonstration text, not legal documents.
 
 ## Getting Started
 
@@ -173,31 +164,40 @@ docs/                   # Project documentation
 - Node.js 20.9 or newer (required by Next.js 16)
 - pnpm 10
 
-### Installation
+### Setup
 
-```bash
-pnpm install
-```
+1. Clone the repository:
 
-Create a local environment file:
+   ```bash
+   git clone https://github.com/vohungbk/autoglass-pro.git
+   cd autoglass-pro
+   ```
 
-```bash
-cp .env.example .env.local
-```
+2. Install dependencies:
 
-For local development, set:
+   ```bash
+   pnpm install
+   ```
 
-```env
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
-```
+3. Create a local environment file:
 
-Start the development server:
+   ```bash
+   cp .env.example .env.local
+   ```
 
-```bash
-pnpm dev
-```
+4. Make sure `.env.local` sets the local site URL:
 
-Open [http://localhost:3000](http://localhost:3000).
+   ```env
+   NEXT_PUBLIC_SITE_URL=http://localhost:3000
+   ```
+
+5. Start the development server:
+
+   ```bash
+   pnpm dev
+   ```
+
+6. Open [http://localhost:3000](http://localhost:3000).
 
 ## Environment Variables
 
@@ -205,19 +205,18 @@ Open [http://localhost:3000](http://localhost:3000).
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Public origin of the site, without a path or trailing slash. |
 
-`NEXT_PUBLIC_SITE_URL` is used for canonical URLs, Open Graph URLs, structured data, and the sitemap reference in `robots.txt`.
+`NEXT_PUBLIC_SITE_URL` is used for canonical URLs, Open Graph URLs, structured data and the sitemap reference in `robots.txt`.
 
-- Local development uses `http://localhost:3000`. If the value is missing in development, the site falls back to this origin.
-- Production must use the actual deployed origin. A Vercel production build stops if no valid origin is found or if it points to localhost.
-- On Vercel, if the variable is empty, the project's production domain provided by Vercel is used instead.
+| Environment | Value |
+| --- | --- |
+| Local | `NEXT_PUBLIC_SITE_URL=http://localhost:3000` |
+| Production | `NEXT_PUBLIC_SITE_URL=https://autoglass-pro.vercel.app` |
 
-The current live deployment uses:
+- The production value must be set in the deployment environment (the Vercel project settings).
+- In development, a missing value falls back to `http://localhost:3000`.
+- A Vercel production build stops if no valid origin is found or if the origin is a localhost address. When the variable is empty on Vercel, the production domain that Vercel provides is used instead.
 
-```env
-NEXT_PUBLIC_SITE_URL=https://autoglass-pro.vercel.app
-```
-
-No other environment variables or secrets are required.
+No other variables or secrets are needed.
 
 ## Available Scripts
 
@@ -231,42 +230,57 @@ No other environment variables or secrets are required.
 
 ## SEO Policy
 
-Because AutoGlass Pro is not a real business, the site is intentionally kept out of search results while still having a complete SEO setup.
+The site has a complete SEO setup, but it is intentionally kept out of search results because AutoGlass Pro is not a real business.
 
-- All 28 public URL routes use `noindex, follow`. The custom 404 page is also `noindex`.
-- Canonical URLs are absolute and self-referencing.
-- `robots.txt` allows crawling, so crawlers can read the `noindex` directive, and it references `/sitemap.xml`.
-- `sitemap.xml` is valid but contains no URLs, because every public page is `noindex`. This is expected.
-- The HTML sitemap at `/sitemap` is a page for visitors. It is separate from the XML sitemap.
-- Structured data is limited to approved page types (`WebSite`, `WebPage`, `CollectionPage`, `BreadcrumbList`, `FAQPage`) and reflects only visible page content.
-- The quote form endpoint sends an `X-Robots-Tag: noindex` header.
+- **Metadata:** every page has its own title, description and Open Graph data.
+- **Canonical URLs:** absolute and self-referencing.
+- **Indexing:** all 28 public routes use `noindex, follow`. The custom 404 page is also `noindex`, and the quote endpoint sends `X-Robots-Tag: noindex`.
+- **Robots:** `robots.txt` allows crawling, so crawlers can read the `noindex` directive, and references `/sitemap.xml`.
+- **XML sitemap:** valid but empty, because it lists only indexable pages. This is expected while every page is `noindex`.
+- **HTML sitemap:** `/sitemap` is a page for visitors, separate from the XML sitemap.
+- **Structured data:** `WebSite` and `WebPage` on Home, `WebPage` or `CollectionPage` on other pages, `BreadcrumbList` on service and location detail pages, and `FAQPage` where an FAQ is shown.
 
-The indexing policy is controlled by one site-level switch. It should only change if the project ever represented a real, verified business.
+One site-level switch controls indexing. It should only change if the site ever represented a real, verified business.
 
-## Deployment
+## Documentation
 
-- The site is hosted on [Vercel](https://vercel.com/): **[autoglass-pro.vercel.app](https://autoglass-pro.vercel.app/)**
-- Source code: [github.com/vohungbk/autoglass-pro](https://github.com/vohungbk/autoglass-pro)
-- Set `NEXT_PUBLIC_SITE_URL` in the Vercel project's production environment variables to the deployed origin.
-- The repository has no Vercel configuration file. Vercel uses its default Next.js settings.
+Project documents are in [`docs/`](docs/).
 
-## Project Documentation
+**Current implementation guides**
 
-Planning and design documents are in [`docs/`](docs/):
+| Document | Description |
+| --- | --- |
+| [03-IMPLEMENTATION_ROADMAP.md](docs/03-IMPLEMENTATION_ROADMAP.md) | Phases, deliverables and current status |
+| [ANIMATION_GUIDELINES.md](docs/ANIMATION_GUIDELINES.md) | Motion tokens, animation patterns in use and reduced-motion rules |
+| [04-CLAUDE.md](docs/04-CLAUDE.md) | Instructions for Claude Code |
+| [IMAGE_CREDITS.md](docs/IMAGE_CREDITS.md) | Credits for the photos used on the site |
+
+**Requirements and design references**
 
 | Document | Description |
 | --- | --- |
 | [01-PROJECT_BRIEF_PRD.md](docs/01-PROJECT_BRIEF_PRD.md) | Project brief and product requirements |
 | [02-TECHNICAL_SPEC.md](docs/02-TECHNICAL_SPEC.md) | Technical specification |
-| [03-IMPLEMENTATION_ROADMAP.md](docs/03-IMPLEMENTATION_ROADMAP.md) | Implementation roadmap |
-| [04-CLAUDE.md](docs/04-CLAUDE.md) | Claude Code instructions |
-| [05-PHASE_0_ACCEPTANCE.md](docs/05-PHASE_0_ACCEPTANCE.md) | Phase 0 acceptance criteria |
 | [06-BRAND_GUIDELINES.md](docs/06-BRAND_GUIDELINES.md) | Brand guidelines |
 | [07-FUNCTIONAL_REQUIREMENTS.md](docs/07-FUNCTIONAL_REQUIREMENTS.md) | Functional requirements |
 | [08-SITEMAP_INFORMATION_ARCHITECTURE.md](docs/08-SITEMAP_INFORMATION_ARCHITECTURE.md) | Sitemap and information architecture |
 | [09-SERVICE_LOCATION_CONTENT_ARCHITECTURE.md](docs/09-SERVICE_LOCATION_CONTENT_ARCHITECTURE.md) | Service and location content architecture |
 | [10-SEO_CONTENT_STRATEGY.md](docs/10-SEO_CONTENT_STRATEGY.md) | SEO and content strategy |
-| [ANIMATION_GUIDELINES.md](docs/ANIMATION_GUIDELINES.md) | Animation guidelines |
-| [IMAGE_CREDITS.md](docs/IMAGE_CREDITS.md) | Credits for the photos used on the site |
 
-Some planning documents describe earlier decisions or draft content. The implemented website is the source of truth for what is delivered.
+**Historical**
+
+| Document | Description |
+| --- | --- |
+| [05-PHASE_0_ACCEPTANCE.md](docs/05-PHASE_0_ACCEPTANCE.md) | Acceptance criteria for the initial project setup |
+
+Planning documents record decisions made before and during development. Where a planning document and the code differ, the code shows what is delivered.
+
+## Deployment
+
+The site is deployed on [Vercel](https://vercel.com/) at **[autoglass-pro.vercel.app](https://autoglass-pro.vercel.app/)**.
+
+To deploy your own copy, import the repository into Vercel and set `NEXT_PUBLIC_SITE_URL` to the deployed origin in the project's production environment variables. The repository has no Vercel configuration file, so Vercel uses its default Next.js settings.
+
+## License
+
+This repository does not include a license file.
