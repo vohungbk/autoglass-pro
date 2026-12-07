@@ -1,0 +1,37 @@
+import type { ReactNode } from "react";
+import { ButtonLink } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+
+type ServiceCardProps = {
+  title: string;
+  description: string;
+  href: string;
+  /** Visible link text. It should describe the target page. */
+  linkLabel: string;
+  /** Optional image area above the title, for example an approved image or `ImagePending`. */
+  media?: ReactNode;
+  /** Heading level of the title, so the page outline stays correct. Defaults to 3. */
+  headingLevel?: 2 | 3 | 4;
+};
+
+/** Service card (Figma "Service / Card"): optional media, title, short description and one link. */
+export function ServiceCard({
+  title,
+  description,
+  href,
+  linkLabel,
+  media,
+  headingLevel = 3,
+}: ServiceCardProps) {
+  const Heading = `h${headingLevel}` as const;
+  return (
+    <Card as="article" className="flex w-full flex-col gap-4">
+      {media}
+      <Heading className="text-h4">{title}</Heading>
+      <p className="text-body-small flex-1 text-text-secondary">{description}</p>
+      <ButtonLink href={href} variant="text" size="sm" className="self-start">
+        {linkLabel}
+      </ButtonLink>
+    </Card>
+  );
+}
